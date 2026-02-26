@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom & Co — Cavo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --coral: #E8503A; --coral-light: #F06548; --coral-bg: #FEF0ED; --coral-border: #FAD0C8;
+  --navy: #1F3864; --navy-border: #2D4880;
+  --zinc-950: #09090B; --zinc-900: #18181B; --zinc-800: #27272A; --zinc-700: #3F3F46;
+  --zinc-600: #52525B; --zinc-500: #71717A; --zinc-400: #A1A1AA; --zinc-300: #D4D4D8;
+  --zinc-200: #E4E4E7; --zinc-100: #F4F4F5; --zinc-50: #FAFAFA; --white: #FFFFFF;
+  --green: #16A34A; --green-bg: #F0FDF4; --green-border: #BBF7D0;
+  --amber: #D97706; --amber-bg: #FFFBEB;
+  --red: #DC2626; --red-bg: #FEF2F2; --red-border: #FECACA;
+  --blue: #2563EB; --blue-bg: #EFF6FF; --blue-border: #BFDBFE;
+  --purple: #7C3AED; --purple-bg: #F5F3FF;
+  --sidebar-w: 224px; --topbar-h: 56px;
+  --r: 8px; --r-sm: 5px; --r-lg: 12px;
+  --sh: 0 1px 3px rgba(0,0,0,0.06), 0 1px 6px rgba(0,0,0,0.04);
+  --sh-md: 0 4px 16px rgba(0,0,0,0.08);
+  --sh-lg: 0 8px 32px rgba(0,0,0,0.10);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Geist',-apple-system,sans-serif;background:var(--zinc-50);color:var(--zinc-900);-webkit-font-smoothing:antialiased;display:flex;}
+
+/* SIDEBAR — identical to dashboard */
+.sidebar{width:var(--sidebar-w);height:100vh;background:var(--navy);display:flex;flex-direction:column;flex-shrink:0;}
+.sidebar-logo{height:var(--topbar-h);display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--navy-border);flex-shrink:0;}
+.sidebar-logo-text{font-size:18px;font-weight:700;letter-spacing:-0.5px;color:var(--white);}
+.sidebar-logo-text span{color:var(--coral);}
+.sidebar-nav{flex:1;overflow-y:auto;padding:10px 12px;}
+.nav-label{font-size:10px;font-weight:600;color:rgba(255,255,255,0.28);text-transform:uppercase;letter-spacing:0.8px;padding:0 8px;margin:10px 0 4px;display:block;}
+.nav-label:first-child{margin-top:2px;}
+.nav-divider{height:1px;background:rgba(255,255,255,0.07);margin:8px 0;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--r-sm);cursor:pointer;transition:all 0.13s;margin-bottom:1px;}
+.nav-item svg{width:15px;height:15px;stroke:rgba(255,255,255,0.4);fill:none;stroke-width:1.8;flex-shrink:0;transition:stroke 0.13s;}
+.nav-item span{font-size:13.5px;font-weight:500;color:rgba(255,255,255,0.5);transition:color 0.13s;}
+.nav-item:hover{background:rgba(255,255,255,0.07);}
+.nav-item:hover svg{stroke:rgba(255,255,255,0.8);}
+.nav-item:hover span{color:rgba(255,255,255,0.9);}
+.nav-item.active{background:rgba(232,80,58,0.18);}
+.nav-item.active svg{stroke:var(--coral);}
+.nav-item.active span{color:var(--white);font-weight:600;}
+.nav-badge{margin-left:auto;background:rgba(232,80,58,0.25);color:var(--coral);font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:100px;}
+.sidebar-plan{margin:8px 12px 16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r);padding:12px;flex-shrink:0;}
+.plan-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+.plan-name{font-size:12px;font-weight:600;color:rgba(255,255,255,0.7);}
+.plan-tag{font-size:10px;font-weight:600;background:rgba(232,80,58,0.2);color:var(--coral);padding:2px 7px;border-radius:100px;}
+.plan-projects{font-size:11.5px;color:rgba(255,255,255,0.4);margin-bottom:7px;}
+.plan-bar-track{height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;}
+.plan-bar-fill{height:100%;background:var(--coral);border-radius:2px;width:57%;}
+.sidebar-user{border-top:1px solid var(--navy-border);padding:12px;display:flex;align-items:center;gap:9px;cursor:pointer;transition:background 0.13s;flex-shrink:0;}
+.sidebar-user:hover{background:rgba(255,255,255,0.05);}
+.user-avatar{width:30px;height:30px;background:var(--coral);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--white);flex-shrink:0;}
+.user-info{min-width:0;flex:1;}
+.user-name{font-size:13px;font-weight:600;color:rgba(255,255,255,0.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.user-email{font-size:11px;color:rgba(255,255,255,0.32);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.user-cog{width:14px;height:14px;stroke:rgba(255,255,255,0.28);fill:none;stroke-width:1.8;flex-shrink:0;}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+
+/* TOPBAR */
+.topbar{height:var(--topbar-h);background:var(--white);border-bottom:1px solid var(--zinc-200);display:flex;align-items:center;justify-content:space-between;padding:0 28px;flex-shrink:0;}
+.topbar-breadcrumb{display:flex;align-items:center;gap:8px;font-size:14px;}
+.bc-back{color:var(--zinc-400);cursor:pointer;transition:color 0.13s;font-weight:500;}
+.bc-back:hover{color:var(--zinc-700);}
+.bc-sep{color:var(--zinc-300);}
+.bc-current{font-weight:600;color:var(--zinc-950);}
+.topbar-right{display:flex;align-items:center;gap:8px;}
+.btn-sm{display:flex;align-items:center;gap:6px;padding:6px 12px;font-family:'Geist',sans-serif;font-size:13px;font-weight:500;border-radius:var(--r-sm);cursor:pointer;transition:all 0.13s;border:none;}
+.btn-sm svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;}
+.btn-sm-primary{background:var(--coral);color:var(--white);}
+.btn-sm-primary:hover{background:var(--coral-light);}
+.btn-sm-outline{background:var(--white);color:var(--zinc-600);border:1px solid var(--zinc-200)!important;}
+.btn-sm-outline:hover{background:var(--zinc-50);color:var(--zinc-900);}
+
+/* PROJECT HEADER */
+.project-header{background:var(--white);border-bottom:1px solid var(--zinc-200);padding:0 28px;flex-shrink:0;}
+.project-meta{display:flex;align-items:center;gap:14px;padding:16px 0 0;}
+.project-icon{width:38px;height:38px;background:var(--coral-bg);border:1px solid var(--coral-border);border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.project-icon svg{width:18px;height:18px;stroke:var(--coral);fill:none;stroke-width:1.8;}
+.project-name{font-size:19px;font-weight:700;letter-spacing:-0.5px;color:var(--zinc-950);}
+.project-url{font-size:13px;color:var(--zinc-400);margin-top:1px;}
+.project-badges{display:flex;align-items:center;gap:6px;margin-left:auto;}
+.pbadge{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:100px;font-size:11.5px;font-weight:500;}
+.pbadge svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;}
+.pbadge-gsc{background:var(--blue-bg);color:var(--blue);}
+.pbadge-ga{background:#FEF3C7;color:#B45309;}
+.pbadge-ok{background:var(--green-bg);color:var(--green);}
+
+/* TABS */
+.tab-bar{display:flex;gap:0;margin-top:14px;overflow-x:auto;}
+.tab-bar::-webkit-scrollbar{height:0;}
+.tab{padding:9px 16px;font-size:13.5px;font-weight:500;color:var(--zinc-500);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.13s;white-space:nowrap;display:flex;align-items:center;gap:6px;}
+.tab:hover{color:var(--zinc-800);}
+.tab.active{color:var(--coral);border-bottom-color:var(--coral);font-weight:600;}
+.tab-count{font-size:10.5px;font-weight:600;background:var(--zinc-100);color:var(--zinc-500);padding:1px 6px;border-radius:100px;}
+.tab.active .tab-count{background:var(--coral-bg);color:var(--coral);}
+
+/* CONTENT AREA */
+.content{flex:1;overflow-y:auto;padding:24px 28px;}
+.content::-webkit-scrollbar{width:5px;}
+.content::-webkit-scrollbar-thumb{background:var(--zinc-200);border-radius:3px;}
+
+/* TAB PANELS */
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* ── OVERVIEW TAB ── */
+.overview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}
+.metric-card{background:var(--white);border:1px solid var(--zinc-200);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh);}
+.mc-label{font-size:12px;font-weight:500;color:var(--zinc-500);margin-bottom:6px;}
+.mc-value{font-size:26px;font-weight:700;letter-spacing:-0.8px;color:var(--zinc-950);line-height:1;margin-bottom:4px;}
+.mc-delta{font-size:12px;font-weight:500;}
+.mc-delta.up{color:var(--green);}
+.mc-delta.down{color:var(--red);}
+.mc-delta.neutral{color:var(--zinc-400);}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.panel{background:var(--white);border:1px solid var(--zinc-200);border-radius:var(--r-lg);box-shadow:var(--sh);overflow:hidden;}
+.panel-header{padding:14px 18px;border-bottom:1px solid var(--zinc-100);display:flex;align-items:center;justify-content:space-between;}
+.panel-title{font-size:13px;font-weight:600;color:var(--zinc-800);}
+.panel-action{font-size:12px;font-weight:500;color:var(--coral);cursor:pointer;background:none;border:none;font-family:'Geist',sans-serif;}
+
+/* CHART PLACEHOLDER */
+.chart-wrap{padding:16px 18px;}
+.chart-bars{display:flex;align-items:flex-end;gap:3px;height:80px;}
+.cb{flex:1;border-radius:2px 2px 0 0;background:var(--zinc-100);transition:background 0.2s;cursor:pointer;}
+.cb:hover{background:var(--coral);opacity:0.7;}
+.cb.active{background:var(--coral)!important;opacity:1;}
+.chart-xlabels{display:flex;gap:3px;padding:4px 0 0;}
+.chart-xlabel{flex:1;font-size:9px;color:var(--zinc-400);text-align:center;}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;}
+.data-table th{padding:9px 16px;text-align:left;font-size:11.5px;font-weight:600;color:var(--zinc-500);border-bottom:1px solid var(--zinc-200);white-space:nowrap;}
+.data-table td{padding:10px 16px;font-size:13px;color:var(--zinc-700);border-bottom:1px solid var(--zinc-100);}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr:hover td{background:var(--zinc-50);}
+.data-table .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:500;color:var(--zinc-800);}
+.data-table .pos{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;}
+.pos-good{color:var(--green);}
+.pos-mid{color:var(--amber);}
+.pos-low{color:var(--zinc-400);}
+
+/* KEYWORD TABLE EXTRAS */
+.kw-vol{display:flex;align-items:center;gap:8px;}
+.kw-bar-track{width:50px;height:4px;background:var(--zinc-100);border-radius:2px;flex-shrink:0;}
+.kw-bar-fill{height:100%;border-radius:2px;background:var(--coral);}
+.diff-pill{display:inline-block;padding:2px 7px;border-radius:100px;font-size:11px;font-weight:600;}
+.diff-easy{background:var(--green-bg);color:var(--green);}
+.diff-mid{background:var(--amber-bg);color:var(--amber);}
+.diff-hard{background:var(--red-bg);color:var(--red);}
+
+/* AUDIT */
+.audit-group{margin-bottom:20px;}
+.audit-group-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.audit-severity{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:12px;font-weight:600;}
+.sev-critical{background:var(--red-bg);color:var(--red);}
+.sev-warning{background:var(--amber-bg);color:var(--amber);}
+.sev-info{background:var(--blue-bg);color:var(--blue);}
+.audit-issue{background:var(--white);border:1px solid var(--zinc-200);border-radius:var(--r);padding:14px 16px;margin-bottom:8px;box-shadow:var(--sh);}
+.audit-issue-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.audit-issue-title{font-size:13.5px;font-weight:600;color:var(--zinc-900);}
+.audit-issue-body{font-size:13px;color:var(--zinc-500);line-height:1.6;margin-bottom:10px;}
+.audit-issue-fix{font-size:12.5px;color:var(--zinc-600);background:var(--zinc-50);border-radius:var(--r-sm);padding:8px 11px;border-left:3px solid var(--zinc-300);margin-bottom:10px;}
+.audit-issue-fix strong{color:var(--zinc-800);}
+.btn-create-task{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;font-family:'Geist',sans-serif;font-size:12px;font-weight:500;color:var(--coral);background:var(--coral-bg);border:1px solid var(--coral-border);border-radius:var(--r-sm);cursor:pointer;transition:all 0.13s;}
+.btn-create-task:hover{background:var(--coral);color:var(--white);}
+.btn-create-task svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;}
+
+/* ── ENHANCED CHARTS ── */
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;}
+.chart-wrap-tall{padding:16px 18px;}
+.chart-bars-tall{display:flex;align-items:flex-end;gap:4px;height:110px;}
+.cbt{flex:1;border-radius:2px 2px 0 0;background:var(--zinc-100);transition:background 0.18s;cursor:pointer;position:relative;}
+.cbt:hover{opacity:0.8;}
+.cbt.coral{background:var(--coral);}
+.cbt.blue{background:var(--blue);}
+.cbt.green{background:var(--green);}
+.chart-tooltip{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:var(--zinc-900);color:var(--white);font-size:10px;font-weight:600;padding:3px 6px;border-radius:4px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 0.15s;}
+.cbt:hover .chart-tooltip{opacity:1;}
+.chart-legend{display:flex;align-items:center;gap:14px;padding:8px 18px 14px;border-top:1px solid var(--zinc-100);}
+.legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.legend-label{font-size:11.5px;color:var(--zinc-500);}
+/* DUAL AXIS CHART */
+.dual-chart-wrap{padding:16px 18px;}
+.dual-bars{display:flex;align-items:flex-end;gap:3px;height:100px;position:relative;}
+.dual-bar-group{flex:1;display:flex;align-items:flex-end;gap:1px;}
+.db-a{flex:1;border-radius:2px 2px 0 0;background:var(--coral);opacity:0.85;}
+.db-b{flex:1;border-radius:2px 2px 0 0;background:var(--blue-border);}
+/* SPARKLINE */
+.sparkline-wrap{display:flex;align-items:center;gap:8px;}
+.spark{width:60px;height:24px;}
+/* SOURCE / MEDIUM TABLE */
+.source-bar-track{width:80px;height:5px;background:var(--zinc-100);border-radius:2px;display:inline-block;vertical-align:middle;}
+.source-bar-fill{height:100%;border-radius:2px;}
+.source-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:100px;font-size:11.5px;font-weight:500;}
+.src-organic{background:#EFF6FF;color:#1D4ED8;}
+.src-paid{background:#FEF3C7;color:#B45309;}
+.src-direct{background:var(--zinc-100);color:var(--zinc-600);}
+.src-referral{background:var(--purple-bg);color:var(--purple);}
+.src-social{background:#FDF2F8;color:#BE185D;}
+.src-email{background:var(--green-bg);color:var(--green);}
+/* DONUT CHART */
+.donut-section{padding:16px 18px;display:flex;align-items:center;gap:24px;}
+.donut-svg{flex-shrink:0;}
+.donut-legend{display:flex;flex-direction:column;gap:8px;flex:1;}
+.donut-leg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.donut-leg-left{display:flex;align-items:center;gap:7px;}
+.donut-leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.donut-leg-name{font-size:12.5px;color:var(--zinc-600);}
+.donut-leg-pct{font-size:12.5px;font-weight:600;color:var(--zinc-800);}
+/* TREND MINI */
+.metric-card-trend{background:var(--white);border:1px solid var(--zinc-200);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh);}
+.mc-trend-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;}
+.mc-spark-svg{width:80px;height:30px;}
+/* DATE CONTROLS */
+.tab-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.tab-controls-right{display:flex;align-items:center;gap:8px;}
+.range-select{padding:6px 10px;font-family:'Geist',sans-serif;font-size:13px;border:1px solid var(--zinc-300);border-radius:var(--r-sm);color:var(--zinc-700);outline:none;cursor:pointer;background:var(--white);}
+.tab-subtitle{font-size:13px;color:var(--zinc-500);}
+.compare-badge{font-size:11.5px;color:var(--zinc-400);padding:4px 8px;background:var(--zinc-100);border-radius:100px;}
+.chart-xlabel{font-size:9.5px;color:var(--zinc-400);text-align:center;flex:1;}
+.chart-xlabels{display:flex;padding:0 0;gap:4px;}
+
+/* ── TASKS TAB ── */
+.pt-controls{display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.pt-filter-tabs{display:flex;gap:2px;background:var(--zinc-100);border-radius:var(--r-sm);padding:3px;}
+.pt-ftab{padding:4px 11px;font-family:'Geist',sans-serif;font-size:12.5px;font-weight:500;border:none;border-radius:4px;cursor:pointer;transition:all 0.13s;background:transparent;color:var(--zinc-500);white-space:nowrap;display:flex;align-items:center;gap:5px;}
+.pt-ftab.active{background:var(--white);color:var(--zinc-900);box-shadow:0 1px 3px rgba(0,0,0,0.08);font-weight:600;}
+.pt-cnt{font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:100px;background:rgba(220,38,38,0.12);color:var(--red);}
+.pt-grp-hd{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--zinc-50);border-bottom:1px solid var(--zinc-200);border-top:2px solid var(--zinc-200);cursor:pointer;user-select:none;transition:background 0.1s;}
+.pt-grp-hd:hover{background:var(--zinc-100);}
+.pt-chevron{width:13px;height:13px;stroke:var(--zinc-400);fill:none;stroke-width:2.5;transition:transform 0.15s;flex-shrink:0;}
+.pt-chevron.coll{transform:rotate(-90deg);}
+.pt-grp-name{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;}
+.pt-grp-cnt{font-size:11px;font-weight:600;padding:2px 7px;border-radius:100px;}
+.pt-grp-hint{font-size:11px;color:var(--zinc-400);font-weight:400;text-transform:none;letter-spacing:0;margin-left:2px;}
+.pt-row{display:flex;align-items:center;border-bottom:1px solid var(--zinc-100);background:var(--white);transition:background 0.08s;min-height:50px;}
+.pt-row:hover{background:var(--zinc-50);}
+.pt-row.pt-done{opacity:0.5;}.pt-row.pt-done:hover{opacity:0.7;}
+.pt-row.pt-blocked{opacity:0.6;}.pt-row.pt-blocked:hover{opacity:0.8;}
+.pt-bar{width:3px;align-self:stretch;flex-shrink:0;}
+.pt-chk{width:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pt-chk-box{width:15px;height:15px;border:1.5px solid var(--zinc-300);border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.12s;flex-shrink:0;}
+.pt-chk-box:hover{border-color:var(--coral);background:var(--coral-bg);}
+.pt-chk-box.done{background:var(--green);border-color:var(--green);}
+.pt-chk-box svg{width:9px;height:9px;stroke:transparent;fill:none;stroke-width:3;}
+.pt-chk-box.done svg{stroke:var(--white);}
+.pt-body{flex:1;min-width:0;padding:12px 10px 12px 0;}
+.pt-title{font-size:13.5px;font-weight:500;color:var(--zinc-800);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pt-title.done{text-decoration:line-through;color:var(--zinc-400);}
+.pt-meta{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--zinc-400);}
+.pt-src{display:inline-flex;align-items:center;padding:1px 6px;border-radius:100px;font-size:10.5px;font-weight:500;background:var(--zinc-100);color:var(--zinc-500);}
+.pt-src.audit{background:var(--amber-bg);color:var(--amber);}
+.pt-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11.5px;font-weight:600;white-space:nowrap;flex-shrink:0;}
+.pt-pill.todo      {background:var(--zinc-100);color:var(--zinc-600);}
+.pt-pill.inprogress{background:var(--blue-bg);color:var(--blue);}
+.pt-pill.done      {background:var(--green-bg);color:var(--green);}
+.pt-pill.blocked   {background:var(--red-bg);color:var(--red);}
+.pt-due-wrap{flex-shrink:0;padding:0 14px;min-width:110px;text-align:right;}
+.pt-due-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:100px;font-size:11.5px;font-weight:500;white-space:nowrap;}
+.pt-due-badge svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;}
+.pt-due-overdue{background:var(--red-bg);color:var(--red);}
+.pt-due-today   {background:var(--amber-bg);color:var(--amber);}
+.pt-due-soon    {color:var(--blue);}
+.pt-due-normal  {color:var(--zinc-400);}
+.pt-due-done    {background:var(--green-bg);color:var(--green);}
+.pt-notes-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;background:transparent;border:1px solid transparent;border-radius:var(--r-sm);font-family:'Geist',sans-serif;font-size:12px;color:var(--zinc-300);cursor:pointer;transition:all 0.13s;max-width:150px;flex-shrink:0;margin:0 8px;}
+.pt-notes-btn:hover{background:var(--zinc-100);border-color:var(--zinc-200);color:var(--zinc-600);}
+.pt-notes-btn.has-notes{color:var(--zinc-500);}
+.pt-notes-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0;}
+.pt-notes-preview{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px;}
+.pt-add-row{display:flex;align-items:center;gap:6px;padding:11px 14px 11px 47px;border-bottom:1px solid var(--zinc-100);font-family:'Geist',sans-serif;font-size:12.5px;font-weight:500;color:var(--zinc-400);background:var(--white);cursor:pointer;transition:color 0.13s;}
+.pt-add-row:hover{color:var(--coral);}
+.pt-add-row svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.5;}
+.pt-title-input{width:100%;background:transparent;border:none;outline:none;font-family:'Geist',sans-serif;font-size:13.5px;font-weight:500;color:var(--zinc-800);cursor:text;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pt-title-input.done{text-decoration:line-through;color:var(--zinc-400);}
+.pt-title-input:focus{background:var(--white);outline:2px solid var(--coral);outline-offset:1px;border-radius:3px;padding:0 4px;}
+/* status popover */
+.pt-pop{position:fixed;background:var(--white);border:1px solid var(--zinc-200);border-radius:var(--r);box-shadow:var(--sh-md);z-index:200;min-width:148px;padding:4px;display:none;}
+.pt-pop.open{display:block;}
+.pt-pop-item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:var(--r-sm);cursor:pointer;font-size:13px;font-weight:500;color:var(--zinc-700);transition:background 0.1s;}
+.pt-pop-item:hover{background:var(--zinc-50);color:var(--zinc-900);}
+.pt-pop-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+
+/* notes drawer */
+.pt-drawer-overlay{position:fixed;inset:0;z-index:90;display:none;}
+.pt-drawer-overlay.open{display:block;}
+.pt-drawer{position:fixed;top:0;right:0;bottom:0;width:360px;background:var(--white);border-left:1px solid var(--zinc-200);box-shadow:-8px 0 32px rgba(0,0,0,0.10);z-index:91;display:flex;flex-direction:column;transform:translateX(100%);transition:transform 0.22s cubic-bezier(0.4,0,0.2,1);}
+.pt-drawer.open{transform:translateX(0);}
+.pt-drawer-hd{padding:18px 20px 14px;border-bottom:1px solid var(--zinc-100);display:flex;align-items:flex-start;justify-content:space-between;flex-shrink:0;}
+.pt-drawer-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--zinc-400);margin-bottom:4px;}
+.pt-drawer-task{font-size:14px;font-weight:600;color:var(--zinc-900);line-height:1.35;max-width:280px;}
+.pt-drawer-close{width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:var(--zinc-100);border:none;border-radius:var(--r-sm);cursor:pointer;flex-shrink:0;}
+.pt-drawer-close:hover{background:var(--zinc-200);}
+.pt-drawer-close svg{width:13px;height:13px;stroke:var(--zinc-500);fill:none;stroke-width:2;}
+.pt-drawer-body{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:16px;}
+.pt-drawer-slabel{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--zinc-400);margin-bottom:6px;}
+.pt-drawer-ta{width:100%;min-height:160px;padding:12px 14px;font-family:'Geist',sans-serif;font-size:13.5px;line-height:1.65;color:var(--zinc-800);background:var(--zinc-50);border:1px solid var(--zinc-200);border-radius:var(--r);outline:none;resize:vertical;transition:all 0.13s;}
+.pt-drawer-ta:focus{background:var(--white);border-color:var(--coral);box-shadow:0 0 0 3px rgba(232,80,58,0.08);}
+.pt-drawer-ta::placeholder{color:var(--zinc-300);}
+.pt-drawer-meta{display:flex;flex-direction:column;gap:9px;}
+.pt-drawer-mrow{display:flex;align-items:center;justify-content:space-between;}
+.pt-drawer-mk{font-size:12.5px;color:var(--zinc-500);}
+.pt-drawer-mv{font-size:12.5px;font-weight:500;color:var(--zinc-800);}
+.pt-drawer-foot{padding:14px 20px;border-top:1px solid var(--zinc-100);display:flex;gap:8px;justify-content:flex-end;flex-shrink:0;}
+.pt-drawer-save{padding:7px 18px;font-family:'Geist',sans-serif;font-size:13px;font-weight:600;color:var(--white);background:var(--coral);border:none;border-radius:var(--r-sm);cursor:pointer;}
+.pt-drawer-save:hover{background:var(--coral-light);}
+.pt-drawer-cancel{padding:7px 14px;font-family:'Geist',sans-serif;font-size:13px;font-weight:500;color:var(--zinc-600);background:var(--zinc-50);border:1px solid var(--zinc-200);border-radius:var(--r-sm);cursor:pointer;}
+.pt-drawer-cancel:hover{background:var(--zinc-100);}
+/* add task modal */
+.pt-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.35);backdrop-filter:blur(2px);z-index:100;display:none;align-items:center;justify-content:center;}
+.pt-overlay.open{display:flex;}
+.pt-modal{background:var(--white);border-radius:var(--r-lg);box-shadow:0 8px 32px rgba(0,0,0,0.12);width:440px;max-width:calc(100vw-32px);animation:ptIn 0.16s ease;}
+@keyframes ptIn{from{opacity:0;transform:scale(0.97) translateY(6px);}to{opacity:1;transform:none;}}
+.pt-mhd{padding:18px 20px 0;display:flex;align-items:center;justify-content:space-between;}
+.pt-mhd-title{font-size:15px;font-weight:700;color:var(--zinc-950);letter-spacing:-0.3px;}
+.pt-mclose{width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:var(--zinc-100);border:none;border-radius:var(--r-sm);cursor:pointer;}
+.pt-mclose svg{width:13px;height:13px;stroke:var(--zinc-500);fill:none;stroke-width:2;}
+.pt-mbody{padding:16px 20px 4px;display:flex;flex-direction:column;gap:12px;}
+.pt-mf label{display:block;font-size:11px;font-weight:700;color:var(--zinc-400);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;}
+.pt-mf input,.pt-mf select,.pt-mf textarea{width:100%;padding:8px 11px;font-family:'Geist',sans-serif;font-size:13.5px;color:var(--zinc-900);border:1px solid var(--zinc-300);border-radius:var(--r-sm);outline:none;transition:border-color 0.13s;}
+.pt-mf input:focus,.pt-mf select:focus,.pt-mf textarea:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(232,80,58,0.09);}
+.pt-mf textarea{resize:vertical;min-height:60px;line-height:1.5;font-family:'Geist',sans-serif;}
+.pt-mf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.pt-mfoot{padding:14px 20px 18px;display:flex;gap:8px;justify-content:flex-end;}
+
+
+/* TASKS LIST (overview panel) */
+.tasks-list-item{display:flex;align-items:center;gap:11px;padding:12px 16px;border-bottom:1px solid var(--zinc-100);background:var(--white);transition:background 0.13s;}
+.tasks-list-item:hover{background:var(--zinc-50);}
+.tasks-list-item:last-child{border-bottom:none;}
+.tli-check{width:16px;height:16px;border:1.5px solid var(--zinc-300);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;transition:all 0.13s;}
+.tli-check:hover{border-color:var(--coral);}
+.tli-check.done{background:var(--green);border-color:var(--green);}
+.tli-check svg{width:10px;height:10px;stroke:transparent;fill:none;stroke-width:2.5;}
+.tli-check.done svg{stroke:var(--white);}
+.tli-body{flex:1;min-width:0;}
+.tli-title{font-size:13.5px;color:var(--zinc-800);margin-bottom:2px;}
+.tli-title.done{text-decoration:line-through;color:var(--zinc-400);}
+.tli-meta{font-size:11.5px;color:var(--zinc-400);}
+.tli-due{font-size:11.5px;font-weight:500;padding:2px 8px;border-radius:100px;flex-shrink:0;}
+.tli-due.overdue{background:var(--red-bg);color:var(--red);}
+.tli-due.today{background:var(--amber-bg);color:var(--amber);}
+.tli-due.upcoming{background:var(--zinc-100);color:var(--zinc-500);}
+.tli-due.done-tag{background:var(--green-bg);color:var(--green);}
+
+/* AI CHAT */
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - var(--topbar-h) - 100px - 48px);min-height:300px;}
+.chat-messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-bottom:8px;}
+.chat-messages::-webkit-scrollbar{width:4px;}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--zinc-200);border-radius:2px;}
+.chat-msg{display:flex;gap:10px;align-items:flex-start;}
+.chat-msg.user{flex-direction:row-reverse;}
+.chat-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.avatar-ai{background:var(--navy);color:var(--white);}
+.avatar-user{background:var(--coral);color:var(--white);}
+.chat-bubble{max-width:75%;padding:11px 14px;border-radius:var(--r-lg);font-size:13.5px;line-height:1.65;color:var(--zinc-700);}
+.chat-bubble-ai{background:var(--white);border:1px solid var(--zinc-200);border-radius:4px var(--r-lg) var(--r-lg) var(--r-lg);box-shadow:var(--sh);}
+.chat-bubble-user{background:var(--coral);color:var(--white);border-radius:var(--r-lg) 4px var(--r-lg) var(--r-lg);}
+.chat-bubble strong{font-weight:600;}
+.chat-input-row{display:flex;gap:8px;padding-top:14px;border-top:1px solid var(--zinc-200);margin-top:auto;}
+.chat-input{flex:1;padding:10px 14px;font-family:'Geist',sans-serif;font-size:13.5px;color:var(--zinc-900);background:var(--white);border:1px solid var(--zinc-300);border-radius:var(--r);outline:none;transition:border-color 0.15s;resize:none;height:42px;}
+.chat-input:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(232,80,58,0.1);}
+.chat-send{padding:0 16px;background:var(--coral);color:var(--white);border:none;border-radius:var(--r);cursor:pointer;font-family:'Geist',sans-serif;font-size:13px;font-weight:600;transition:background 0.13s;display:flex;align-items:center;gap:6px;}
+.chat-send:hover{background:var(--coral-light);}
+.chat-send svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
+.chat-context-note{font-size:11.5px;color:var(--zinc-400);text-align:center;padding:6px 0;border-bottom:1px solid var(--zinc-100);margin-bottom:14px;}
+.chat-context-note span{color:var(--green);font-weight:500;}
+
+/* REPORTS TAB */
+.report-row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--zinc-100);background:var(--white);cursor:pointer;transition:background 0.13s;}
+.report-row:hover{background:var(--zinc-50);}
+.report-row:last-child{border-bottom:none;}
+.rr-icon{width:34px;height:34px;background:var(--blue-bg);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rr-icon svg{width:16px;height:16px;stroke:var(--blue);fill:none;stroke-width:1.8;}
+.rr-body{flex:1;min-width:0;}
+.rr-name{font-size:13.5px;font-weight:600;color:var(--zinc-900);}
+.rr-sub{font-size:12px;color:var(--zinc-400);margin-top:2px;}
+.rr-badge{font-size:11px;font-weight:500;padding:3px 9px;border-radius:100px;}
+.rr-badge.opened{background:var(--blue-bg);color:var(--blue);}
+.rr-badge.delivered{background:var(--green-bg);color:var(--green);}
+.rr-badge.draft{background:var(--zinc-100);color:var(--zinc-500);}
+
+/* DRIVE TAB */
+.drive-item{display:flex;align-items:center;gap:11px;padding:12px 16px;border-bottom:1px solid var(--zinc-100);cursor:pointer;transition:background 0.13s;}
+.drive-item:hover{background:var(--zinc-50);}
+.drive-item:last-child{border-bottom:none;}
+.drive-icon{width:30px;height:30px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.drive-icon.pdf{background:#FEF2F2;}
+.drive-icon.pdf svg{stroke:var(--red);}
+.drive-icon svg{width:15px;height:15px;fill:none;stroke-width:1.8;}
+.drive-body{flex:1;min-width:0;}
+.drive-name{font-size:13px;font-weight:500;color:var(--zinc-800);}
+.drive-sub{font-size:11.5px;color:var(--zinc-400);margin-top:1px;}
+.drive-ext{font-size:11px;font-weight:600;color:var(--zinc-400);letter-spacing:0.3px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--zinc-900);color:var(--white);padding:11px 16px;border-radius:var(--r);font-size:13px;font-weight:500;box-shadow:var(--sh-lg);z-index:200;display:flex;align-items:center;gap:9px;transform:translateY(70px);opacity:0;transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast svg{width:15px;height:15px;stroke:var(--green);fill:none;stroke-width:2.5;flex-shrink:0;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.metric-card{animation:fadeUp 0.3s ease both;}
+.metric-card:nth-child(1){animation-delay:0.04s;}
+.metric-card:nth-child(2){animation-delay:0.09s;}
+.metric-card:nth-child(3){animation-delay:0.14s;}
+.metric-card:nth-child(4){animation-delay:0.19s;}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo"><div class="sidebar-logo-text">cav<span>o</span></div></div>
+  <nav class="sidebar-nav">
+    <span class="nav-label">Menu</span>
+    <div class="nav-item" onclick="window.location='cavo_dashboard.html'">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>Dashboard</span>
+    </div>
+    <div class="nav-item active" onclick="setNav(this)">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Projects</span>
+    </div>
+    <div class="nav-item" onclick="setNav(this);showToast('Going to Reports…')">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>Reports</span>
+      <span class="nav-badge">3</span>
+    </div>
+    <div class="nav-item" onclick="setNav(this);showToast('Going to Tasks…')">
+      <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      <span>Tasks</span>
+      <span class="nav-badge">7</span>
+    </div>
+    <div class="nav-divider"></div>
+    <span class="nav-label">Account</span>
+    <div class="nav-item" onclick="setNav(this);showToast('Opening Settings…')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span>Settings</span>
+    </div>
+  </nav>
+  <div class="sidebar-plan">
+    <div class="plan-row"><span class="plan-name">Growth plan</span><span class="plan-tag">Active</span></div>
+    <div class="plan-projects">4 of 7 projects used</div>
+    <div class="plan-bar-track"><div class="plan-bar-fill"></div></div>
+  </div>
+  <div class="sidebar-user" onclick="showToast('Settings opened')">
+    <div class="user-avatar">S</div>
+    <div class="user-info"><div class="user-name">Sarah Mitchell</div><div class="user-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="05766477646d456377606069646b666076606a2b666a">[email&#160;protected]</a></div></div>
+    <svg class="user-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-breadcrumb">
+      <span class="bc-back" onclick="window.location='cavo_dashboard.html'">Dashboard</span>
+      <span class="bc-sep">/</span>
+      <span class="bc-current">Bloom & Co</span>
+    </div>
+    <div class="topbar-right">
+      <button class="btn-sm btn-sm-outline" onclick="showToast('Running audit for Bloom & Co…')">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Run audit
+      </button>
+      <a href="cavo_report_flow.html" style="text-decoration:none;">
+        <button class="btn-sm btn-sm-primary">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Generate report
+        </button>
+      </a>
+    </div>
+  </div>
+
+  <!-- PROJECT HEADER + TABS -->
+  <div class="project-header">
+    <div class="project-meta">
+      <div class="project-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div>
+        <div class="project-name">Bloom & Co</div>
+        <div class="project-url">bloomandco.ie</div>
+      </div>
+      <div class="project-badges">
+        <span class="pbadge pbadge-gsc"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>GSC connected</span>
+        <span class="pbadge pbadge-ga">GA4 connected</span>
+        <span class="pbadge pbadge-ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Audited 18 Feb</span>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab active" onclick="switchTab('overview',this)">Overview</div>
+      <div class="tab" onclick="switchTab('gsc',this)">GSC Data</div>
+      <div class="tab" onclick="switchTab('ga4',this)">GA4 Data</div>
+      <div class="tab" onclick="switchTab('keywords',this)">Keywords</div>
+      <div class="tab" onclick="switchTab('audit',this)">Audit <span class="tab-count">11</span></div>
+      <div class="tab" onclick="switchTab('tasks',this)">Tasks <span class="tab-count">3</span></div>
+      <div class="tab" onclick="switchTab('ai',this)">AI Assistant</div>
+      <div class="tab" onclick="switchTab('reports',this)">Reports</div>
+      <div class="tab" onclick="switchTab('drive',this)">Drive</div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- OVERVIEW -->
+    <div class="tab-panel active" id="panel-overview">
+      <div class="overview-grid">
+        <div class="metric-card"><div class="mc-label">Clicks (30d)</div><div class="mc-value">4,218</div><div class="mc-delta up">↑ 12% vs last month</div></div>
+        <div class="metric-card"><div class="mc-label">Impressions (30d)</div><div class="mc-value">38.4k</div><div class="mc-delta up">↑ 8%</div></div>
+        <div class="metric-card"><div class="mc-label">Avg. CTR</div><div class="mc-value">11.0%</div><div class="mc-delta up">↑ 0.4pp</div></div>
+        <div class="metric-card"><div class="mc-label">Avg. position</div><div class="mc-value">14.3</div><div class="mc-delta up">↑ 2.1 positions</div></div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Clicks — last 12 weeks</span></div>
+          <div class="chart-wrap">
+            <div class="chart-bars" id="overview-chart">
+              <div class="cb" style="height:42%" data-val="2,841"></div>
+              <div class="cb" style="height:46%" data-val="3,012"></div>
+              <div class="cb" style="height:40%" data-val="2,790"></div>
+              <div class="cb" style="height:55%" data-val="3,380"></div>
+              <div class="cb" style="height:51%" data-val="3,210"></div>
+              <div class="cb" style="height:62%" data-val="3,650"></div>
+              <div class="cb" style="height:60%" data-val="3,540"></div>
+              <div class="cb" style="height:71%" data-val="3,890"></div>
+              <div class="cb" style="height:67%" data-val="3,720"></div>
+              <div class="cb" style="height:78%" data-val="4,010"></div>
+              <div class="cb" style="height:82%" data-val="4,180"></div>
+              <div class="cb active" style="height:90%" data-val="4,218"></div>
+            </div>
+            <div class="chart-xlabels">
+              <div class="chart-xlabel">Nov</div><div class="chart-xlabel"></div><div class="chart-xlabel"></div><div class="chart-xlabel">Dec</div><div class="chart-xlabel"></div><div class="chart-xlabel"></div><div class="chart-xlabel">Jan</div><div class="chart-xlabel"></div><div class="chart-xlabel"></div><div class="chart-xlabel">Feb</div><div class="chart-xlabel"></div><div class="chart-xlabel">Now</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Top keywords</span><button class="panel-action" onclick="switchTab('keywords',document.querySelectorAll('.tab')[3])">See all →</button></div>
+          <table class="data-table">
+            <thead><tr><th>Keyword</th><th style="text-align:right">Pos.</th><th style="text-align:right">Vol.</th></tr></thead>
+            <tbody>
+              <tr><td>florist dublin</td><td class="pos pos-good">4</td><td class="num">2,400</td></tr>
+              <tr><td>wedding flowers ireland</td><td class="pos pos-mid">11</td><td class="num">880</td></tr>
+              <tr><td>bloom and co flowers</td><td class="pos pos-good">1</td><td class="num">320</td></tr>
+              <tr><td>flower delivery dublin</td><td class="pos pos-mid">18</td><td class="num">1,600</td></tr>
+              <tr><td>sympathy flowers ireland</td><td class="pos pos-low">31</td><td class="num">590</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Open tasks</span><button class="panel-action" onclick="switchTab('tasks',document.querySelectorAll('.tab')[5])">See all →</button></div>
+          <div class="tasks-list-item"><div class="tli-check" onclick="showToast('Task updated')"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="tli-body"><div class="tli-title">Fix 3 broken internal links</div><div class="tli-meta">from audit</div></div><span class="tli-due overdue">Overdue</span></div>
+          <div class="tasks-list-item"><div class="tli-check" onclick="showToast('Task updated')"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="tli-body"><div class="tli-title">Add schema markup to product pages</div><div class="tli-meta">manual</div></div><span class="tli-due today">Today</span></div>
+          <div class="tasks-list-item"><div class="tli-check" onclick="showToast('Task updated')"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="tli-body"><div class="tli-title">Compress homepage images</div><div class="tli-meta">from audit</div></div><span class="tli-due upcoming">Feb 28</span></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Recent audit</span><button class="panel-action" onclick="switchTab('audit',document.querySelectorAll('.tab')[4])">See all →</button></div>
+          <div style="padding:14px 18px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;color:var(--zinc-600)">Critical</span><span style="font-size:14px;font-weight:700;color:var(--red)">3</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;color:var(--zinc-600)">Warnings</span><span style="font-size:14px;font-weight:700;color:var(--amber)">8</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;color:var(--zinc-600)">Info</span><span style="font-size:14px;font-weight:700;color:var(--blue)">4</span></div>
+            <div style="height:1px;background:var(--zinc-100);"></div>
+            <div style="font-size:12px;color:var(--zinc-400);">Audited 18 Feb 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GSC DATA -->
+    <div class="tab-panel" id="panel-gsc">
+      <div class="tab-controls">
+        <div>
+          <span class="tab-subtitle">Google Search Console</span>
+          <span class="compare-badge" style="margin-left:8px;">vs. previous period</span>
+        </div>
+        <div class="tab-controls-right">
+          <span style="font-size:13px;color:var(--zinc-500);">Date range:</span>
+          <select class="range-select">
+            <option>Last 28 days</option><option>Last 90 days</option><option>Last 12 months</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Metric cards with sparklines -->
+      <div class="overview-grid" style="margin-bottom:20px;">
+        <div class="metric-card-trend">
+          <div class="mc-trend-header">
+            <div><div class="mc-label">Total clicks</div><div class="mc-value" style="font-size:24px">4,218</div><div class="mc-delta up" style="margin-top:4px">↑ 12% vs prev. period</div></div>
+            <svg class="mc-spark-svg" viewBox="0 0 80 30" preserveAspectRatio="none">
+              <polyline points="0,24 12,21 24,19 36,15 48,12 60,9 72,7 80,5" fill="none" stroke="var(--coral)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="0,24 12,21 24,19 36,15 48,12 60,9 72,7 80,5" fill="none" stroke="var(--coral)" stroke-width="8" opacity="0.07"/>
+            </svg>
+          </div>
+        </div>
+        <div class="metric-card-trend">
+          <div class="mc-trend-header">
+            <div><div class="mc-label">Impressions</div><div class="mc-value" style="font-size:24px">38,410</div><div class="mc-delta up" style="margin-top:4px">↑ 8% vs prev. period</div></div>
+            <svg class="mc-spark-svg" viewBox="0 0 80 30" preserveAspectRatio="none">
+              <polyline points="0,26 12,23 24,22 36,18 48,15 60,14 72,11 80,9" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="0,26 12,23 24,22 36,18 48,15 60,14 72,11 80,9" fill="none" stroke="var(--blue)" stroke-width="8" opacity="0.07"/>
+            </svg>
+          </div>
+        </div>
+        <div class="metric-card-trend">
+          <div class="mc-trend-header">
+            <div><div class="mc-label">Avg. CTR</div><div class="mc-value" style="font-size:24px">11.0%</div><div class="mc-delta up" style="margin-top:4px">↑ 0.4pp vs prev.</div></div>
+            <svg class="mc-spark-svg" viewBox="0 0 80 30" preserveAspectRatio="none">
+              <polyline points="0,22 12,21 24,20 36,19 48,17 60,15 72,14 80,12" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="0,22 12,21 24,20 36,19 48,17 60,15 72,14 80,12" fill="none" stroke="var(--green)" stroke-width="8" opacity="0.07"/>
+            </svg>
+          </div>
+        </div>
+        <div class="metric-card-trend">
+          <div class="mc-trend-header">
+            <div><div class="mc-label">Avg. position</div><div class="mc-value" style="font-size:24px">14.3</div><div class="mc-delta up" style="margin-top:4px">↑ 2.1 positions</div></div>
+            <svg class="mc-spark-svg" viewBox="0 0 80 30" preserveAspectRatio="none">
+              <polyline points="0,8 12,10 24,11 36,13 48,16 60,18 72,20 80,22" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="0,8 12,10 24,11 36,13 48,16 60,18 72,20 80,22" fill="none" stroke="var(--green)" stroke-width="8" opacity="0.07"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Evolution charts: clicks + impressions -->
+      <div class="two-col" style="margin-bottom:14px;">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Clicks — weekly evolution</span></div>
+          <div class="chart-wrap-tall">
+            <div class="chart-bars-tall">
+              <div class="cbt coral" style="height:47%"><span class="chart-tooltip">2,841</span></div>
+              <div class="cbt coral" style="height:51%"><span class="chart-tooltip">3,012</span></div>
+              <div class="cbt coral" style="height:44%"><span class="chart-tooltip">2,790</span></div>
+              <div class="cbt coral" style="height:59%"><span class="chart-tooltip">3,380</span></div>
+              <div class="cbt coral" style="height:55%"><span class="chart-tooltip">3,210</span></div>
+              <div class="cbt coral" style="height:67%"><span class="chart-tooltip">3,650</span></div>
+              <div class="cbt coral" style="height:64%"><span class="chart-tooltip">3,540</span></div>
+              <div class="cbt coral" style="height:73%"><span class="chart-tooltip">3,890</span></div>
+              <div class="cbt coral" style="height:70%"><span class="chart-tooltip">3,720</span></div>
+              <div class="cbt coral" style="height:79%"><span class="chart-tooltip">4,010</span></div>
+              <div class="cbt coral" style="height:83%"><span class="chart-tooltip">4,180</span></div>
+              <div class="cbt coral" style="height:90%;opacity:1;box-shadow:0 0 0 2px var(--coral-border)"><span class="chart-tooltip">4,218 ★</span></div>
+            </div>
+            <div class="chart-xlabels" style="padding-top:6px;">
+              <div class="chart-xlabel">w1 Nov</div><div class="chart-xlabel"></div><div class="chart-xlabel">w3</div><div class="chart-xlabel"></div><div class="chart-xlabel">w1 Dec</div><div class="chart-xlabel"></div><div class="chart-xlabel">w3</div><div class="chart-xlabel"></div><div class="chart-xlabel">w1 Jan</div><div class="chart-xlabel"></div><div class="chart-xlabel">w3</div><div class="chart-xlabel">Now</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Impressions — weekly evolution</span></div>
+          <div class="chart-wrap-tall">
+            <div class="chart-bars-tall">
+              <div class="cbt blue" style="height:52%;opacity:0.55"><span class="chart-tooltip">28,100</span></div>
+              <div class="cbt blue" style="height:56%;opacity:0.55"><span class="chart-tooltip">29,400</span></div>
+              <div class="cbt blue" style="height:50%;opacity:0.6"><span class="chart-tooltip">27,800</span></div>
+              <div class="cbt blue" style="height:61%;opacity:0.65"><span class="chart-tooltip">31,200</span></div>
+              <div class="cbt blue" style="height:58%;opacity:0.65"><span class="chart-tooltip">30,500</span></div>
+              <div class="cbt blue" style="height:68%;opacity:0.7"><span class="chart-tooltip">33,800</span></div>
+              <div class="cbt blue" style="height:65%;opacity:0.7"><span class="chart-tooltip">32,900</span></div>
+              <div class="cbt blue" style="height:72%;opacity:0.75"><span class="chart-tooltip">35,400</span></div>
+              <div class="cbt blue" style="height:69%;opacity:0.75"><span class="chart-tooltip">34,600</span></div>
+              <div class="cbt blue" style="height:76%;opacity:0.8"><span class="chart-tooltip">36,900</span></div>
+              <div class="cbt blue" style="height:80%;opacity:0.85"><span class="chart-tooltip">37,800</span></div>
+              <div class="cbt blue" style="height:88%;opacity:1"><span class="chart-tooltip">38,410</span></div>
+            </div>
+            <div class="chart-xlabels" style="padding-top:6px;">
+              <div class="chart-xlabel">w1 Nov</div><div class="chart-xlabel"></div><div class="chart-xlabel">w3</div><div class="chart-xlabel"></div><div class="chart-xlabel">w1 Dec</div><div class="chart-xlabel"></div><div class="chart-xlabel">w3</div><div class="chart-xlabel"></div><div class="chart-xlabel">w1 Jan</div><div class="chart-xlabel"></div><div class="chart-xlabel">w3</div><div class="chart-xlabel">Now</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTR + Position evolution dual chart -->
+      <div class="panel" style="margin-bottom:14px;">
+        <div class="panel-header">
+          <span class="panel-title">CTR &amp; Avg. Position — evolution</span>
+          <div style="display:flex;gap:14px;">
+            <span style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--zinc-500);"><span style="width:10px;height:3px;background:var(--coral);border-radius:2px;display:inline-block;"></span>CTR %</span>
+            <span style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--zinc-500);"><span style="width:10px;height:3px;background:var(--blue-border);border-radius:2px;display:inline-block;"></span>Position</span>
+          </div>
+        </div>
+        <div class="dual-chart-wrap">
+          <div class="dual-bars">
+            <div class="dual-bar-group"><div class="db-a" style="height:56px;" title="CTR 9.8%"></div><div class="db-b" style="height:72px;" title="Pos 18.5"></div></div>
+            <div class="dual-bar-group"><div class="db-a" style="height:58px;" title="CTR 10.1%"></div><div class="db-b" style="height:70px;" title="Pos 18.0"></div></div>
+            <div class="dual-bar-group"><div class="db-a" style="height:55px;" title="CTR 9.6%"></div><div class="db-b" style="height:68px;" title="Pos 17.4"></div></div>
+            <div class="dual-bar-group"><div class="db-a" style="height:60px;" title="CTR 10.4%"></div><div class="db-b" style="height:65px;" title="Pos 16.8"></div></div>
+            <div class="dual-bar-group"><div class="db-a" style="height:62px;" title="CTR 10.6%"></div><div class="db-b" style="height:63px;" title="Pos 16.2"></div></div>
+            <div class="dual-bar-group"><div class="db-a" style="height:64px;" title="CTR 10.8%"></div><div class="db-b" style="height:60px;" title="Pos 15.6"></div></div>
+            <div class="dual-bar-group"><div class="db-a" style="height:63px;" title="CTR 10.7%"></div><div class="db-b" style="height:58px;" title="Pos 15.1"></div></div>
+            <div class="dual-bar-group"><div class="db-a" style="height:65px;" title="CTR 10.9%"></div><div class="db-b" style="height:55px;" title="Pos 14.8"></div></div>
+            <div class="dual-bar-group"><div class="db-a" style="height:66px;" title="CTR 10.8%"></div><div class="db-b" style="height:52px;" title="Pos 14.5"></div></div>
+            <div class="dual-bar-group"><div class="db-a" style="height:67px;" title="CTR 10.9%"></div><div class="db-b" style="height:49px;" title="Pos 14.1"></div></div>
+            <div class="dual-bar-group"><div class="db-a" style="height:68px;" title="CTR 11.0%"></div><div class="db-b" style="height:47px;" title="Pos 14.3"></div></div>
+            <div class="dual-bar-group"><div class="db-a" style="height:70px;opacity:1;" title="CTR 11.0%"></div><div class="db-b" style="height:46px;background:var(--blue);opacity:0.35" title="Pos 14.3"></div></div>
+          </div>
+          <div style="font-size:10px;color:var(--zinc-400);padding:4px 0 0;display:flex;justify-content:space-between;"><span>Nov</span><span></span><span>Dec</span><span></span><span>Jan</span><span></span><span>Feb</span></div>
+        </div>
+      </div>
+
+      <!-- Top queries + Top pages -->
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Top queries</span><span style="font-size:11px;color:var(--zinc-400);">Last 28 days · sorted by clicks</span></div>
+          <table class="data-table">
+            <thead><tr><th>Query</th><th style="text-align:right">Clicks</th><th style="text-align:right">Impr.</th><th style="text-align:right">CTR</th><th style="text-align:right">Pos.</th></tr></thead>
+            <tbody>
+              <tr><td>florist dublin</td><td class="num">892</td><td class="num">5,210</td><td class="num">17.1%</td><td class="pos pos-good">4.0</td></tr>
+              <tr><td>flower delivery dublin</td><td class="num">510</td><td class="num">6,800</td><td class="num">7.5%</td><td class="pos pos-mid">18.2</td></tr>
+              <tr><td>wedding flowers ireland</td><td class="num">380</td><td class="num">2,900</td><td class="num">13.1%</td><td class="pos pos-mid">11.4</td></tr>
+              <tr><td>bloom and co flowers</td><td class="num">340</td><td class="num">360</td><td class="num">94.4%</td><td class="pos pos-good">1.1</td></tr>
+              <tr><td>sympathy flowers ireland</td><td class="num">210</td><td class="num">2,100</td><td class="num">10.0%</td><td class="pos pos-low">31.0</td></tr>
+              <tr><td>birthday bouquet delivery</td><td class="num">190</td><td class="num">1,800</td><td class="num">10.6%</td><td class="pos pos-mid">22.4</td></tr>
+              <tr><td>corporate flowers dublin</td><td class="num">155</td><td class="num">1,100</td><td class="num">14.1%</td><td class="pos pos-mid">15.3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Top pages</span><span style="font-size:11px;color:var(--zinc-400);">Last 28 days · sorted by clicks</span></div>
+          <table class="data-table">
+            <thead><tr><th>Page</th><th style="text-align:right">Clicks</th><th style="text-align:right">Impr.</th><th style="text-align:right">CTR</th><th style="text-align:right">Pos.</th></tr></thead>
+            <tbody>
+              <tr><td>/</td><td class="num">1,420</td><td class="num">12,400</td><td class="num">11.5%</td><td class="pos pos-good">6.2</td></tr>
+              <tr><td>/flowers/weddings</td><td class="num">680</td><td class="num">4,900</td><td class="num">13.9%</td><td class="pos pos-mid">12.1</td></tr>
+              <tr><td>/delivery</td><td class="num">540</td><td class="num">7,100</td><td class="num">7.6%</td><td class="pos pos-mid">19.4</td></tr>
+              <tr><td>/flowers/sympathy</td><td class="num">310</td><td class="num">3,800</td><td class="num">8.2%</td><td class="pos pos-low">28.3</td></tr>
+              <tr><td>/about</td><td class="num">210</td><td class="num">1,600</td><td class="num">13.1%</td><td class="pos pos-good">8.0</td></tr>
+              <tr><td>/flowers/birthday</td><td class="num">185</td><td class="num">2,200</td><td class="num">8.4%</td><td class="pos pos-mid">21.5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- GA4 DATA -->
+    <div class="tab-panel" id="panel-ga4">
+      <div class="tab-controls">
+        <div>
+          <span class="tab-subtitle">Google Analytics 4</span>
+          <span class="compare-badge" style="margin-left:8px;">vs. previous period</span>
+        </div>
+        <div class="tab-controls-right">
+          <span style="font-size:13px;color:var(--zinc-500);">Date range:</span>
+          <select class="range-select">
+            <option>Last 28 days</option><option>Last 90 days</option><option>Last 12 months</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Metric cards with sparklines -->
+      <div class="overview-grid" style="margin-bottom:20px;">
+        <div class="metric-card-trend">
+          <div class="mc-trend-header">
+            <div><div class="mc-label">Sessions</div><div class="mc-value" style="font-size:24px">6,840</div><div class="mc-delta up" style="margin-top:4px">↑ 9% vs prev. period</div></div>
+            <svg class="mc-spark-svg" viewBox="0 0 80 30" preserveAspectRatio="none">
+              <polyline points="0,25 12,22 24,20 36,17 48,14 60,11 72,9 80,7" fill="none" stroke="var(--coral)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="0,25 12,22 24,20 36,17 48,14 60,11 72,9 80,7" fill="none" stroke="var(--coral)" stroke-width="8" opacity="0.07"/>
+            </svg>
+          </div>
+        </div>
+        <div class="metric-card-trend">
+          <div class="mc-trend-header">
+            <div><div class="mc-label">Users</div><div class="mc-value" style="font-size:24px">5,210</div><div class="mc-delta up" style="margin-top:4px">↑ 7% vs prev. period</div></div>
+            <svg class="mc-spark-svg" viewBox="0 0 80 30" preserveAspectRatio="none">
+              <polyline points="0,26 12,23 24,21 36,18 48,16 60,13 72,11 80,9" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="0,26 12,23 24,21 36,18 48,16 60,13 72,11 80,9" fill="none" stroke="var(--blue)" stroke-width="8" opacity="0.07"/>
+            </svg>
+          </div>
+        </div>
+        <div class="metric-card-trend">
+          <div class="mc-trend-header">
+            <div><div class="mc-label">Bounce rate</div><div class="mc-value" style="font-size:24px">48.2%</div><div class="mc-delta up" style="margin-top:4px">↓ 3.1pp — improving</div></div>
+            <svg class="mc-spark-svg" viewBox="0 0 80 30" preserveAspectRatio="none">
+              <polyline points="0,6 12,9 24,11 36,14 48,16 60,19 72,21 80,23" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="0,6 12,9 24,11 36,14 48,16 60,19 72,21 80,23" fill="none" stroke="var(--green)" stroke-width="8" opacity="0.07"/>
+            </svg>
+          </div>
+        </div>
+        <div class="metric-card-trend">
+          <div class="mc-trend-header">
+            <div><div class="mc-label">Conversions</div><div class="mc-value" style="font-size:24px">142</div><div class="mc-delta up" style="margin-top:4px">↑ 18% vs prev. period</div></div>
+            <svg class="mc-spark-svg" viewBox="0 0 80 30" preserveAspectRatio="none">
+              <polyline points="0,28 12,25 24,23 36,21 48,18 60,14 72,10 80,7" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="0,28 12,25 24,23 36,21 48,18 60,14 72,10 80,7" fill="none" stroke="var(--green)" stroke-width="8" opacity="0.07"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sessions evolution + Source/Medium donut -->
+      <div class="two-col" style="margin-bottom:14px;">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Sessions — weekly evolution</span></div>
+          <div class="chart-wrap-tall">
+            <div class="chart-bars-tall">
+              <div class="cbt coral" style="height:43%"><span class="chart-tooltip">4,210</span></div>
+              <div class="cbt coral" style="height:47%"><span class="chart-tooltip">4,490</span></div>
+              <div class="cbt coral" style="height:41%"><span class="chart-tooltip">4,050</span></div>
+              <div class="cbt coral" style="height:55%"><span class="chart-tooltip">5,120</span></div>
+              <div class="cbt coral" style="height:52%"><span class="chart-tooltip">4,880</span></div>
+              <div class="cbt coral" style="height:63%"><span class="chart-tooltip">5,690</span></div>
+              <div class="cbt coral" style="height:60%"><span class="chart-tooltip">5,510</span></div>
+              <div class="cbt coral" style="height:71%"><span class="chart-tooltip">6,100</span></div>
+              <div class="cbt coral" style="height:67%"><span class="chart-tooltip">5,880</span></div>
+              <div class="cbt coral" style="height:77%"><span class="chart-tooltip">6,450</span></div>
+              <div class="cbt coral" style="height:82%"><span class="chart-tooltip">6,720</span></div>
+              <div class="cbt coral" style="height:90%;box-shadow:0 0 0 2px var(--coral-border)"><span class="chart-tooltip">6,840 ★</span></div>
+            </div>
+            <div class="chart-xlabels" style="padding-top:6px;">
+              <div class="chart-xlabel">w1 Nov</div><div class="chart-xlabel"></div><div class="chart-xlabel">w3</div><div class="chart-xlabel"></div><div class="chart-xlabel">w1 Dec</div><div class="chart-xlabel"></div><div class="chart-xlabel">w3</div><div class="chart-xlabel"></div><div class="chart-xlabel">w1 Jan</div><div class="chart-xlabel"></div><div class="chart-xlabel">w3</div><div class="chart-xlabel">Now</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Channel attribution donut -->
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Sessions by channel</span><span style="font-size:11px;color:var(--zinc-400);">Last 28 days</span></div>
+          <div class="donut-section">
+            <svg class="donut-svg" width="110" height="110" viewBox="0 0 110 110">
+              <circle r="45" cx="55" cy="55" fill="none" stroke="#DBEAFE" stroke-width="18" stroke-dasharray="282.7" stroke-dashoffset="0"/>
+              <circle r="45" cx="55" cy="55" fill="none" stroke="#2563EB" stroke-width="18" stroke-dasharray="115.9 166.8" stroke-dashoffset="0" transform="rotate(-90 55 55)"/>
+              <circle r="45" cx="55" cy="55" fill="none" stroke="#F59E0B" stroke-width="18" stroke-dasharray="67.8 214.9" stroke-dashoffset="-115.9" transform="rotate(-90 55 55)"/>
+              <circle r="45" cx="55" cy="55" fill="none" stroke="#A1A1AA" stroke-width="18" stroke-dasharray="50.9 231.8" stroke-dashoffset="-183.7" transform="rotate(-90 55 55)"/>
+              <circle r="45" cx="55" cy="55" fill="none" stroke="#7C3AED" stroke-width="18" stroke-dasharray="22.6 260.1" stroke-dashoffset="-234.6" transform="rotate(-90 55 55)"/>
+              <circle r="45" cx="55" cy="55" fill="none" stroke="#EC4899" stroke-width="18" stroke-dasharray="17.0 265.7" stroke-dashoffset="-257.2" transform="rotate(-90 55 55)"/>
+              <circle r="45" cx="55" cy="55" fill="none" stroke="#16A34A" stroke-width="18" stroke-dasharray="8.5 274.2" stroke-dashoffset="-274.2" transform="rotate(-90 55 55)"/>
+              <text x="55" y="51" text-anchor="middle" font-family="Geist,sans-serif" font-size="14" font-weight="700" fill="#09090B">6,840</text>
+              <text x="55" y="64" text-anchor="middle" font-family="Geist,sans-serif" font-size="9" fill="#71717A">sessions</text>
+            </svg>
+            <div class="donut-legend">
+              <div class="donut-leg-row"><div class="donut-leg-left"><div class="donut-leg-dot" style="background:#2563EB"></div><span class="donut-leg-name">Organic</span></div><span class="donut-leg-pct">41% · 2,804</span></div>
+              <div class="donut-leg-row"><div class="donut-leg-left"><div class="donut-leg-dot" style="background:#F59E0B"></div><span class="donut-leg-name">Paid search</span></div><span class="donut-leg-pct">24% · 1,642</span></div>
+              <div class="donut-leg-row"><div class="donut-leg-left"><div class="donut-leg-dot" style="background:#A1A1AA"></div><span class="donut-leg-name">Direct</span></div><span class="donut-leg-pct">18% · 1,231</span></div>
+              <div class="donut-leg-row"><div class="donut-leg-left"><div class="donut-leg-dot" style="background:#7C3AED"></div><span class="donut-leg-name">Referral</span></div><span class="donut-leg-pct">8% · 547</span></div>
+              <div class="donut-leg-row"><div class="donut-leg-left"><div class="donut-leg-dot" style="background:#EC4899"></div><span class="donut-leg-name">Social</span></div><span class="donut-leg-pct">6% · 410</span></div>
+              <div class="donut-leg-row"><div class="donut-leg-left"><div class="donut-leg-dot" style="background:#16A34A"></div><span class="donut-leg-name">Email</span></div><span class="donut-leg-pct">3% · 206</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sessions by source/medium table -->
+      <div class="panel" style="margin-bottom:14px;">
+        <div class="panel-header">
+          <span class="panel-title">Sessions by source / medium</span>
+          <span style="font-size:11px;color:var(--zinc-400);">Definitive for multi-campaign clients · sorted by sessions</span>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Source / Medium</th><th>Channel</th><th style="text-align:right">Sessions</th><th style="text-align:right">% of total</th><th>Share</th><th style="text-align:right">Bounce</th><th style="text-align:right">Conversions</th></tr></thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:500">google / organic</td>
+              <td><span class="source-pill src-organic">Organic</span></td>
+              <td class="num">2,804</td><td class="num">41.0%</td>
+              <td><div class="source-bar-track"><div class="source-bar-fill" style="width:100%;background:#2563EB;opacity:0.6"></div></div></td>
+              <td class="num">45%</td><td class="num">62</td>
+            </tr>
+            <tr>
+              <td style="font-weight:500">google / cpc</td>
+              <td><span class="source-pill src-paid">Paid</span></td>
+              <td class="num">1,251</td><td class="num">18.3%</td>
+              <td><div class="source-bar-track"><div class="source-bar-fill" style="width:45%;background:#F59E0B;opacity:0.7"></div></div></td>
+              <td class="num">52%</td><td class="num">38</td>
+            </tr>
+            <tr>
+              <td style="font-weight:500">meta / cpc</td>
+              <td><span class="source-pill src-paid">Paid</span></td>
+              <td class="num">391</td><td class="num">5.7%</td>
+              <td><div class="source-bar-track"><div class="source-bar-fill" style="width:14%;background:#F59E0B;opacity:0.7"></div></div></td>
+              <td class="num">61%</td><td class="num">9</td>
+            </tr>
+            <tr>
+              <td style="font-weight:500">(direct) / (none)</td>
+              <td><span class="source-pill src-direct">Direct</span></td>
+              <td class="num">1,231</td><td class="num">18.0%</td>
+              <td><div class="source-bar-track"><div class="source-bar-fill" style="width:44%;background:#A1A1AA"></div></div></td>
+              <td class="num">38%</td><td class="num">18</td>
+            </tr>
+            <tr>
+              <td style="font-weight:500">weddingsonline.ie / referral</td>
+              <td><span class="source-pill src-referral">Referral</span></td>
+              <td class="num">312</td><td class="num">4.6%</td>
+              <td><div class="source-bar-track"><div class="source-bar-fill" style="width:11%;background:#7C3AED;opacity:0.7"></div></div></td>
+              <td class="num">41%</td><td class="num">8</td>
+            </tr>
+            <tr>
+              <td style="font-weight:500">bing / organic</td>
+              <td><span class="source-pill src-organic">Organic</span></td>
+              <td class="num">235</td><td class="num">3.4%</td>
+              <td><div class="source-bar-track"><div class="source-bar-fill" style="width:8%;background:#2563EB;opacity:0.4"></div></div></td>
+              <td class="num">49%</td><td class="num">5</td>
+            </tr>
+            <tr>
+              <td style="font-weight:500">instagram / social</td>
+              <td><span class="source-pill src-social">Social</span></td>
+              <td class="num">248</td><td class="num">3.6%</td>
+              <td><div class="source-bar-track"><div class="source-bar-fill" style="width:9%;background:#EC4899;opacity:0.7"></div></div></td>
+              <td class="num">68%</td><td class="num">3</td>
+            </tr>
+            <tr>
+              <td style="font-weight:500">facebook / social</td>
+              <td><span class="source-pill src-social">Social</span></td>
+              <td class="num">162</td><td class="num">2.4%</td>
+              <td><div class="source-bar-track"><div class="source-bar-fill" style="width:6%;background:#EC4899;opacity:0.5"></div></div></td>
+              <td class="num">72%</td><td class="num">1</td>
+            </tr>
+            <tr>
+              <td style="font-weight:500">mailchimp / email</td>
+              <td><span class="source-pill src-email">Email</span></td>
+              <td class="num">206</td><td class="num">3.0%</td>
+              <td><div class="source-bar-track"><div class="source-bar-fill" style="width:7%;background:#16A34A;opacity:0.7"></div></div></td>
+              <td class="num">29%</td><td class="num">6</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="padding:10px 16px;background:var(--zinc-50);border-top:1px solid var(--zinc-100);display:flex;align-items:center;gap:6px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--zinc-400)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span style="font-size:11.5px;color:var(--zinc-400);">Organic SEO accounts for <strong style="color:var(--zinc-600)">41%</strong> of sessions and <strong style="color:var(--zinc-600)">43.7%</strong> of conversions — the highest converting channel. Google CPC contributes 18.3% sessions at €1.24 cost-per-conversion est.</span>
+        </div>
+      </div>
+
+      <!-- Top pages by GA4 -->
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Top pages by traffic</span><span style="font-size:11px;color:var(--zinc-400);">All channels combined</span></div>
+        <table class="data-table">
+          <thead><tr><th>Page</th><th style="text-align:right">Sessions</th><th style="text-align:right">Users</th><th style="text-align:right">Bounce rate</th><th style="text-align:right">Avg. time</th><th style="text-align:right">Conversions</th></tr></thead>
+          <tbody>
+            <tr><td>/</td><td class="num">2,180</td><td class="num">1,890</td><td class="num">41%</td><td class="num">2m 14s</td><td class="num">48</td></tr>
+            <tr><td>/flowers/weddings</td><td class="num">1,040</td><td class="num">890</td><td class="num">38%</td><td class="num">3m 02s</td><td class="num">31</td></tr>
+            <tr><td>/delivery</td><td class="num">820</td><td class="num">710</td><td class="num">55%</td><td class="num">1m 28s</td><td class="num">22</td></tr>
+            <tr><td>/flowers/sympathy</td><td class="num">490</td><td class="num">420</td><td class="num">44%</td><td class="num">2m 45s</td><td class="num">14</td></tr>
+            <tr><td>/about</td><td class="num">380</td><td class="num">340</td><td class="num">62%</td><td class="num">0m 58s</td><td class="num">2</td></tr>
+            <tr><td>/flowers/birthday</td><td class="num">290</td><td class="num">255</td><td class="num">49%</td><td class="num">1m 52s</td><td class="num">9</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- KEYWORDS -->
+    <div class="tab-panel" id="panel-keywords">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+        <input type="text" placeholder="Add a keyword to track…" style="flex:1;padding:8px 12px;font-family:'Geist',sans-serif;font-size:13.5px;border:1px solid var(--zinc-300);border-radius:var(--r-sm);outline:none;" onfocus="this.style.borderColor='var(--coral)'" onblur="this.style.borderColor='var(--zinc-300)'">
+        <button class="btn-sm btn-sm-primary" onclick="showToast('Keyword added and data fetching…')">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add
+        </button>
+        <button class="btn-sm btn-sm-outline" onclick="showToast('Refreshing keyword data from DataForSEO…')">
+          <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+          Refresh
+        </button>
+      </div>
+      <div class="panel">
+        <table class="data-table">
+          <thead><tr><th>Keyword</th><th style="text-align:right">Volume</th><th>Difficulty</th><th style="text-align:right">Position</th><th style="text-align:right">Change</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>florist dublin</td>
+              <td class="num"><div class="kw-vol"><div class="kw-bar-track"><div class="kw-bar-fill" style="width:80%"></div></div>2,400</div></td>
+              <td><span class="diff-pill diff-hard">72</span></td>
+              <td class="pos pos-good">4</td>
+              <td class="num" style="color:var(--green)">↑ 3</td>
+            </tr>
+            <tr>
+              <td>flower delivery dublin</td>
+              <td class="num"><div class="kw-vol"><div class="kw-bar-track"><div class="kw-bar-fill" style="width:53%"></div></div>1,600</div></td>
+              <td><span class="diff-pill diff-hard">68</span></td>
+              <td class="pos pos-mid">18</td>
+              <td class="num" style="color:var(--green)">↑ 2</td>
+            </tr>
+            <tr>
+              <td>wedding flowers ireland</td>
+              <td class="num"><div class="kw-vol"><div class="kw-bar-track"><div class="kw-bar-fill" style="width:29%"></div></div>880</div></td>
+              <td><span class="diff-pill diff-mid">54</span></td>
+              <td class="pos pos-mid">11</td>
+              <td class="num" style="color:var(--zinc-400)">→</td>
+            </tr>
+            <tr>
+              <td>sympathy flowers ireland</td>
+              <td class="num"><div class="kw-vol"><div class="kw-bar-track"><div class="kw-bar-fill" style="width:20%"></div></div>590</div></td>
+              <td><span class="diff-pill diff-mid">41</span></td>
+              <td class="pos pos-low">31</td>
+              <td class="num" style="color:var(--red)">↓ 4</td>
+            </tr>
+            <tr>
+              <td>birthday bouquet delivery</td>
+              <td class="num"><div class="kw-vol"><div class="kw-bar-track"><div class="kw-bar-fill" style="width:38%"></div></div>1,100</div></td>
+              <td><span class="diff-pill diff-easy">28</span></td>
+              <td class="pos pos-mid">22</td>
+              <td class="num" style="color:var(--green)">↑ 5</td>
+            </tr>
+            <tr>
+              <td>corporate flowers dublin</td>
+              <td class="num"><div class="kw-vol"><div class="kw-bar-track"><div class="kw-bar-fill" style="width:22%"></div></div>650</div></td>
+              <td><span class="diff-pill diff-easy">33</span></td>
+              <td class="pos pos-mid">15</td>
+              <td class="num" style="color:var(--green)">↑ 1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--zinc-400);margin-top:10px;">Data via DataForSEO · refreshed 19 Feb 2026</p>
+    </div>
+
+    <!-- AUDIT -->
+    <div class="tab-panel" id="panel-audit">
+      <div class="audit-group">
+        <div class="audit-group-header"><span class="audit-severity sev-critical">● Critical — 3 issues</span></div>
+        <div class="audit-issue">
+          <div class="audit-issue-header"><span class="audit-issue-title">3 broken internal links found</span><span class="audit-severity sev-critical" style="font-size:11px;">Critical</span></div>
+          <div class="audit-issue-body">Pages linking to URLs that return a 404 error. Broken links hurt crawlability and user experience, and can cause link equity to be lost.</div>
+          <div class="audit-issue-fix"><strong>Fix:</strong> Update or remove the broken links. Affected pages: /flowers/seasonal, /blog/spring-2025, /delivery.</div>
+          <button class="btn-create-task" onclick="showToast('Task created: Fix 3 broken internal links')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Create task</button>
+        </div>
+        <div class="audit-issue">
+          <div class="audit-issue-header"><span class="audit-issue-title">Missing meta description on 4 pages</span><span class="audit-severity sev-critical" style="font-size:11px;">Critical</span></div>
+          <div class="audit-issue-body">These pages have no meta description. Search engines may auto-generate one, often producing poor results that reduce click-through rate.</div>
+          <div class="audit-issue-fix"><strong>Fix:</strong> Write unique meta descriptions (under 160 characters) for: /flowers/birthday, /flowers/sympathy, /faq, /contact.</div>
+          <button class="btn-create-task" onclick="showToast('Task created: Add missing meta descriptions')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Create task</button>
+        </div>
+        <div class="audit-issue">
+          <div class="audit-issue-header"><span class="audit-issue-title">Homepage images not compressed</span><span class="audit-severity sev-critical" style="font-size:11px;">Critical</span></div>
+          <div class="audit-issue-body">6 images on the homepage are over 500KB. Large images slow page load time, directly affecting Core Web Vitals and Google ranking.</div>
+          <div class="audit-issue-fix"><strong>Fix:</strong> Compress images using WebP format and serve at correct display dimensions. Consider lazy loading below-the-fold images.</div>
+          <button class="btn-create-task" onclick="showToast('Task created: Compress homepage images')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Create task</button>
+        </div>
+      </div>
+      <div class="audit-group">
+        <div class="audit-group-header"><span class="audit-severity sev-warning">● Warnings — 8 issues</span></div>
+        <div class="audit-issue">
+          <div class="audit-issue-header"><span class="audit-issue-title">Title tags too long on 3 pages</span><span class="audit-severity sev-warning" style="font-size:11px;">Warning</span></div>
+          <div class="audit-issue-body">Title tags over 60 characters are truncated in search results, which reduces click-through rate and clarity.</div>
+          <div class="audit-issue-fix"><strong>Fix:</strong> Shorten title tags to under 60 characters. Keep primary keyword near the start.</div>
+          <button class="btn-create-task" onclick="showToast('Task created')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Create task</button>
+        </div>
+        <div class="audit-issue">
+          <div class="audit-issue-header"><span class="audit-issue-title">No structured data on product pages</span><span class="audit-severity sev-warning" style="font-size:11px;">Warning</span></div>
+          <div class="audit-issue-body">Product and service pages lack schema markup. Adding it can unlock rich results in Google, improving visibility.</div>
+          <div class="audit-issue-fix"><strong>Fix:</strong> Add Product or LocalBusiness schema to the 5 main category pages using JSON-LD.</div>
+          <button class="btn-create-task" onclick="showToast('Task created')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Create task</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASKS -->
+    <div class="tab-panel" id="panel-tasks">
+      <div class="pt-controls">
+        <div class="pt-filter-tabs">
+          <button class="pt-ftab active" data-ptf="open"    onclick="ptSetF('open',this)">Open <span class="pt-cnt" id="pt-cnt-open">4</span></button>
+          <button class="pt-ftab"        data-ptf="blocked" onclick="ptSetF('blocked',this)">Blocked <span class="pt-cnt" id="pt-cnt-blocked">1</span></button>
+          <button class="pt-ftab"        data-ptf="done"    onclick="ptSetF('done',this)">Done</button>
+          <button class="pt-ftab"        data-ptf="all"     onclick="ptSetF('all',this)">All</button>
+        </div>
+        <button class="btn-sm btn-sm-primary" style="margin-left:auto" onclick="ptOpenModal()">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add task
+        </button>
+      </div>
+      <div class="panel" id="pt-list" style="overflow:hidden;"></div>
+    </div>
+
+    <!-- AI ASSISTANT -->
+    <div class="tab-panel" id="panel-ai">
+      <div class="chat-wrap">
+        <p class="chat-context-note">AI has context of <span>GSC data · GA4 data · 6 keywords · 3 open tasks · last audit</span></p>
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-msg">
+            <div class="chat-avatar avatar-ai">AI</div>
+            <div class="chat-bubble chat-bubble-ai">Hi Sarah. I can see Bloom & Co is performing well — clicks are up 12% month on month, and <strong>florist dublin</strong> has moved to position 4. The biggest opportunity right now is <strong>flower delivery dublin</strong> — 1,600 monthly searches, currently sitting at position 18. A few content improvements and fixing the broken links should help push that into the top 10.</div>
+          </div>
+          <div class="chat-msg user">
+            <div class="chat-avatar avatar-user">S</div>
+            <div class="chat-bubble chat-bubble-user">Which keyword has the best chance of moving quickly?</div>
+          </div>
+          <div class="chat-msg">
+            <div class="chat-avatar avatar-ai">AI</div>
+            <div class="chat-bubble chat-bubble-ai"><strong>Birthday bouquet delivery</strong> looks like the fastest win. It has 1,100 monthly searches, a difficulty score of just 28 (the lowest in your tracked list), and you're already at position 22. A dedicated landing page with a strong title tag and a few targeted backlinks could realistically get that into the top 10 within 2–3 months. <strong>Corporate flowers dublin</strong> is a similar story — 650 searches, difficulty 33, currently at 15. Both are closer to a page 1 result than they look.</div>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chat-input" placeholder="Ask about this project…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}">
+          <button class="chat-send" onclick="sendChat()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="tab-panel" id="panel-reports">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <div>
+          <div style="font-size:13px;color:var(--zinc-500);">Next automated report: <strong style="color:var(--zinc-800);">1 March 2026</strong> · auto-send enabled</div>
+        </div>
+        <a href="cavo_report_flow.html" style="text-decoration:none;">
+          <button class="btn-sm btn-sm-primary">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Generate report
+          </button>
+        </a>
+      </div>
+      <div class="panel">
+        <div class="report-row" onclick="showToast('Opening report…')"><div class="rr-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="rr-body"><div class="rr-name">Bloom & Co — January 2026</div><div class="rr-sub">Sent 19 Feb · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4b382a392a230b29272424262a252f282465222e">[email&#160;protected]</a> · PDF attached</div></div><span class="rr-badge opened">Opened</span></div>
+        <div class="report-row" onclick="showToast('Opening report…')"><div class="rr-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="rr-body"><div class="rr-name">Bloom & Co — December 2025</div><div class="rr-sub">Sent 2 Jan · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="07746675666f47656b68686a6669636468296e62">[email&#160;protected]</a> · PDF attached</div></div><span class="rr-badge delivered">Delivered</span></div>
+        <div class="report-row" onclick="showToast('Opening report…')"><div class="rr-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="rr-body"><div class="rr-name">Bloom & Co — November 2025</div><div class="rr-sub">Sent 1 Dec · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="483b293a2920082a2427272529262c2b2766212d">[email&#160;protected]</a> · PDF attached</div></div><span class="rr-badge delivered">Delivered</span></div>
+      </div>
+    </div>
+
+    <!-- DRIVE -->
+    <div class="tab-panel" id="panel-drive">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span style="font-size:13px;color:var(--zinc-500);">Google Drive folder:</span>
+        <a href="#" style="font-size:13px;color:var(--coral);text-decoration:none;font-weight:500;" onclick="showToast('Opening Google Drive folder…');return false;">Bloom & Co — SEO ↗</a>
+      </div>
+      <div class="panel">
+        <div class="drive-item" onclick="showToast('Opening file in Google Drive…')">
+          <div class="drive-icon pdf"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="drive-body"><div class="drive-name">Bloom & Co — SEO Report January 2026.pdf</div><div class="drive-sub">Added 19 Feb 2026 · by Cavo</div></div>
+          <span class="drive-ext">PDF</span>
+        </div>
+        <div class="drive-item" onclick="showToast('Opening file in Google Drive…')">
+          <div class="drive-icon pdf"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="drive-body"><div class="drive-name">Bloom & Co — SEO Report December 2025.pdf</div><div class="drive-sub">Added 2 Jan 2026 · by Cavo</div></div>
+          <span class="drive-ext">PDF</span>
+        </div>
+        <div class="drive-item" onclick="showToast('Opening file in Google Drive…')">
+          <div class="drive-icon pdf"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="drive-body"><div class="drive-name">Bloom & Co — SEO Report November 2025.pdf</div><div class="drive-sub">Added 1 Dec 2025 · by Cavo</div></div>
+          <span class="drive-ext">PDF</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span id="toast-msg"></span></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function switchTab(id, el) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  el.classList.add('active');
+}
+function setNav(el) { document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active')); el.classList.add('active'); }
+let tt;
+function showToast(msg) {
+  const t=document.getElementById('toast'); document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ── PROJECT TASKS ENGINE ──────────────────────────────────────────────
+const PT_TODAY = '2026-02-19';
+const PT_STATUS_COLORS = { inprogress:'#2563EB', todo:'#A1A1AA', blocked:'#DC2626', done:'#16A34A' };
+const PT_STATUS_GROUPS = [
+  { key:'inprogress', label:'In progress', color:'#2563EB', bg:'#EFF6FF', collapsed:false },
+  { key:'todo',       label:'To do',       color:'#71717A', bg:'#F4F4F5', collapsed:false },
+  { key:'blocked',    label:'Blocked',     color:'#DC2626', bg:'#FEF2F2', collapsed:true  },
+  { key:'done',       label:'Done',        color:'#16A34A', bg:'#F0FDF4', collapsed:true  },
+];
+let ptNid = 6;
+let ptActiveF = 'open';
+let ptDrawerId = null;
+
+let ptTasks = [
+  { id:1, title:'Add schema markup to 5 product pages',           source:'manual', due:'2026-02-19', status:'inprogress', notes:'Product + LocalBusiness schema on main category pages' },
+  { id:2, title:'Fix 3 broken internal links',                    source:'audit',  due:'2026-02-10', status:'todo',       notes:'Affects /flowers/seasonal, /blog/spring-2025, /delivery' },
+  { id:3, title:'Compress homepage images — switch to WebP',      source:'audit',  due:'2026-02-28', status:'todo',       notes:'6 images over 500KB — Core Web Vitals priority' },
+  { id:4, title:'Write content for /flower-delivery-dublin page', source:'manual', due:'2026-03-05', status:'todo',       notes:'Target: flower delivery dublin (1,600/mo, pos 18)' },
+  { id:5, title:'Request backlinks from wedding directory',       source:'manual', due:'2026-02-18', status:'blocked',    notes:'Waiting on response from weddingsonline.ie — emailed 14 Feb' },
+  { id:6, title:'Fix missing meta descriptions on 4 pages',       source:'audit',  due:'2026-02-12', status:'done',       notes:'Completed 12 Feb' },
+];
+
+function ptSetF(f, el) {
+  ptActiveF = f;
+  document.querySelectorAll('.pt-ftab').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  ptRender();
+}
+
+function ptGetVisible() {
+  if (ptActiveF === 'open')    return ptTasks.filter(t => t.status === 'todo' || t.status === 'inprogress');
+  if (ptActiveF === 'blocked') return ptTasks.filter(t => t.status === 'blocked');
+  if (ptActiveF === 'done')    return ptTasks.filter(t => t.status === 'done');
+  return ptTasks;
+}
+
+function ptRender() {
+  const open    = ptTasks.filter(t => t.status === 'todo' || t.status === 'inprogress');
+  const blocked = ptTasks.filter(t => t.status === 'blocked');
+  const cntOpenEl = document.getElementById('pt-cnt-open');
+  const cntBlockedEl = document.getElementById('pt-cnt-blocked');
+  if (cntOpenEl) cntOpenEl.textContent = open.length;
+  if (cntBlockedEl) cntBlockedEl.textContent = blocked.length;
+
+  const list = document.getElementById('pt-list');
+  if (!list) return;
+  const visible = ptGetVisible();
+  if (!visible.length) {
+    list.innerHTML = '<div style="text-align:center;padding:48px 0;color:var(--zinc-400);font-size:13px;">No tasks in this view</div>';
+    return;
+  }
+
+  let html = '';
+  PT_STATUS_GROUPS.forEach(sg => {
+    const items = visible
+      .filter(t => t.status === sg.key)
+      .sort((a,b) => (a.due||'9999') < (b.due||'9999') ? -1 : 1);
+    if (!items.length) return;
+    const collapsed = sg.collapsed && ptActiveF === 'all';
+    html += `<div class="pt-grp-hd" onclick="ptToggleGrp(this)">
+      <svg class="pt-chevron ${collapsed?'coll':''}" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="${sg.color}"/></svg>
+      <span class="pt-grp-name" style="color:${sg.color}">${sg.label}</span>
+      <span class="pt-grp-cnt" style="background:${sg.bg};color:${sg.color}">${items.length}</span>
+      ${collapsed ? '<span class="pt-grp-hint">— click to expand</span>' : ''}
+    </div>`;
+    items.forEach(t => { html += ptRowHtml(t, collapsed); });
+    if (!collapsed) html += `<div class="pt-add-row" onclick="ptQuickAdd('${sg.key}')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add task</div>`;
+  });
+  list.innerHTML = html;
+}
+
+function ptRowHtml(t, hidden) {
+  const sc = PT_STATUS_COLORS[t.status] || '#A1A1AA';
+  const isDone    = t.status === 'done';
+  const isBlocked = t.status === 'blocked';
+  const dc = ptDueClass(t.due, t.status);
+  const dl = ptDueLabel(t.due, t.status);
+  const statusLabels = { todo:'To do', inprogress:'In progress', done:'Done', blocked:'Blocked' };
+  return `<div class="pt-row ${isDone?'pt-done':''} ${isBlocked?'pt-blocked':''}" data-ptid="${t.id}"${hidden?' style="display:none"':''}>
+    <div class="pt-bar" style="background:${sc}"></div>
+    <div class="pt-chk">
+      <div class="pt-chk-box ${isDone?'done':''}" onclick="ptToggle(event,${t.id})">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+    </div>
+    <div class="pt-body">
+      <input class="pt-title-input${isDone?' done':''}" value="${ptEsc(t.title)}" data-ptid="${t.id}"
+        onblur="ptSaveTitle(${t.id},this.value)"
+        onkeydown="if(event.key==='Enter')this.blur();if(event.key==='Escape'){this.value=ptTasks.find(x=>x.id===${t.id}).title;this.blur();}"
+        onclick="event.stopPropagation()">
+      <div class="pt-meta">
+        <span class="pt-src ${t.source==='audit'?'audit':''}">${t.source==='audit'?'from audit':'manual'}</span>
+        ${t.due ? '&middot; ' + ptFmt(t.due) : ''}
+      </div>
+    </div>
+    <span class="pt-pill ${t.status}" style="margin:0 14px;flex-shrink:0;cursor:pointer" onclick="ptOpenStatusPop(event,${t.id})">${statusLabels[t.status]||'To do'}</span>
+    <div class="pt-due-wrap">
+      <span class="pt-due-badge ${dc}">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        ${dl}
+      </span>
+    </div>
+    <button class="pt-notes-btn ${t.notes?'has-notes':''}" onclick="ptOpenDrawer(event,${t.id})">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span class="pt-notes-preview">${t.notes ? ptEsc(t.notes) : 'Notes'}</span>
+    </button>
+  </div>`;
+}
+
+function ptDueClass(due, status) {
+  if (!due || status === 'done') return 'pt-due-done';
+  if (due < PT_TODAY) return 'pt-due-overdue';
+  if (due === PT_TODAY) return 'pt-due-today';
+  const d = Math.ceil((new Date(due) - new Date(PT_TODAY)) / 86400000);
+  return d <= 5 ? 'pt-due-soon' : 'pt-due-normal';
+}
+function ptDueLabel(due, status) {
+  if (!due) return '—';
+  if (status === 'done') return ptFmt(due);
+  if (due < PT_TODAY) return 'Overdue';
+  if (due === PT_TODAY) return 'Today';
+  const d = Math.ceil((new Date(due) - new Date(PT_TODAY)) / 86400000);
+  return d <= 5 ? 'In ' + d + 'd' : ptFmt(due);
+}
+function ptFmt(d) {
+  const [,m,day] = d.split('-');
+  return ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m] + ' ' + +day;
+}
+function ptEsc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function ptToggle(e, id) {
+  e.stopPropagation();
+  const t = ptTasks.find(x => x.id === id);
+  if (!t) return;
+  t.status = t.status === 'done' ? 'todo' : 'done';
+  showToast(t.status === 'done' ? 'Task complete ✓' : 'Task reopened');
+  ptRender();
+}
+
+function ptToggleGrp(hd) {
+  const chev = hd.querySelector('.pt-chevron');
+  chev.classList.toggle('coll');
+  const collapsed = chev.classList.contains('coll');
+  let el = hd.nextElementSibling;
+  while (el && !el.classList.contains('pt-grp-hd')) {
+    el.style.display = collapsed ? 'none' : '';
+    el = el.nextElementSibling;
+  }
+}
+
+function ptQuickAdd(statusKey) {
+  const id = ++ptNid;
+  ptTasks.unshift({ id, title:'New task', source:'manual', due:'2026-03-01', status:statusKey, notes:'' });
+  // stay on current filter unless it wouldn't show the new task
+  if (ptActiveF === 'done' || ptActiveF === 'blocked') {
+    ptActiveF = 'open';
+    document.querySelectorAll('.pt-ftab').forEach(b=>b.classList.remove('active'));
+    const openBtn = document.querySelector('[data-ptf="open"]');
+    if (openBtn) openBtn.classList.add('active');
+  }
+  ptRender();
+  setTimeout(() => {
+    const inp = document.querySelector('.pt-title-input[data-ptid="'+id+'"]');
+    if (inp) { inp.focus(); inp.select(); }
+  }, 30);
+}
+
+function ptSaveTitle(id, val) {
+  const t = ptTasks.find(x => x.id === id);
+  if (t && val.trim()) { t.title = val.trim(); ptRender(); }
+}
+
+// Status popover
+let ptPopTargetId = null;
+let ptActivePop = null;
+
+function ptOpenStatusPop(e, id) {
+  e.stopPropagation();
+  ptPopTargetId = id;
+  const pop = document.getElementById('pt-pop-status');
+  const r = e.currentTarget.getBoundingClientRect();
+  pop.style.top  = (r.bottom + 4) + 'px';
+  pop.style.left = r.left + 'px';
+  pop.classList.add('open');
+  ptActivePop = 'pt-pop-status';
+}
+function ptCloseAllPops() {
+  document.querySelectorAll('.pt-pop').forEach(p => p.classList.remove('open'));
+  ptActivePop = null;
+}
+function ptApplyStatus(val) {
+  const t = ptTasks.find(x => x.id === ptPopTargetId);
+  if (t) t.status = val;
+  ptCloseAllPops();
+  showToast('Status updated');
+  ptRender();
+}
+document.addEventListener('click', () => { if (ptActivePop) ptCloseAllPops(); });
+
+function ptOpenDrawer(e, id) {
+  e.stopPropagation();
+  ptDrawerId = id;
+  const t = ptTasks.find(x => x.id === id);
+  if (!t) return;
+  document.getElementById('pt-drawer-task').textContent = t.title;
+  document.getElementById('pt-drawer-ta').value = t.notes || '';
+  const statusLabels = { todo:'To do', inprogress:'In progress', done:'Done', blocked:'Blocked' };
+  document.getElementById('pt-drawer-meta').innerHTML = `
+    <div><div class="pt-drawer-slabel">Task details</div></div>
+    <div class="pt-drawer-mrow"><span class="pt-drawer-mk">Status</span><span class="pt-drawer-mv">${statusLabels[t.status]||'To do'}</span></div>
+    <div class="pt-drawer-mrow"><span class="pt-drawer-mk">Due date</span><span class="pt-drawer-mv">${t.due ? ptFmt(t.due) : '—'}</span></div>
+    <div class="pt-drawer-mrow"><span class="pt-drawer-mk">Source</span><span class="pt-drawer-mv">${t.source==='audit'?'From audit':'Manual'}</span></div>`;
+  document.getElementById('pt-drawer-overlay').classList.add('open');
+  document.getElementById('pt-drawer').classList.add('open');
+  setTimeout(() => document.getElementById('pt-drawer-ta').focus(), 180);
+}
+function ptCloseDrawer() {
+  document.getElementById('pt-drawer-overlay').classList.remove('open');
+  document.getElementById('pt-drawer').classList.remove('open');
+  ptDrawerId = null;
+}
+function ptSaveDrawer() {
+  if (ptDrawerId === null) return;
+  const t = ptTasks.find(x => x.id === ptDrawerId);
+  if (t) { t.notes = document.getElementById('pt-drawer-ta').value.trim(); ptRender(); }
+  ptCloseDrawer();
+  showToast('Notes saved');
+}
+
+function ptOpenModal() {
+  document.getElementById('pt-overlay').classList.add('open');
+  setTimeout(() => document.getElementById('pt-m-title').focus(), 80);
+}
+function ptCloseModal() { document.getElementById('pt-overlay').classList.remove('open'); }
+function ptSubmitModal() {
+  const title = document.getElementById('pt-m-title').value.trim();
+  if (!title) { document.getElementById('pt-m-title').focus(); return; }
+  ptTasks.unshift({ id:++ptNid, title, source:document.getElementById('pt-m-source').value, due:document.getElementById('pt-m-due').value, status:document.getElementById('pt-m-status').value, notes:document.getElementById('pt-m-notes').value.trim() });
+  ptCloseModal();
+  document.getElementById('pt-m-title').value = '';
+  document.getElementById('pt-m-notes').value = '';
+  ptActiveF = 'open';
+  document.querySelectorAll('.pt-ftab').forEach(b=>b.classList.remove('active'));
+  const openBtn = document.querySelector('[data-ptf="open"]');
+  if (openBtn) openBtn.classList.add('active');
+  ptRender();
+  showToast('Task added');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { ptCloseDrawer(); ptCloseModal(); } });
+ptRender();
+
+// AI chat
+const aiReplies = [
+  "Looking at the GSC data, the biggest gap is between your impressions and clicks on position 11–30 keywords. Getting 5 of those into the top 10 would add roughly 800–1,200 clicks per month without any new content.",
+  "The audit found 3 critical issues — the broken links are the most urgent since they're affecting crawlability. I'd prioritise those before the schema markup work.",
+  "Bloom & Co's bounce rate dropped from 51% to 48% this month, which suggests the content updates last month are working. The wedding flowers page has the lowest bounce rate at 38% — worth studying what's working there."
+];
+let replyIndex = 0;
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const val = input.value.trim();
+  if (!val) return;
+  const msgs = document.getElementById('chat-messages');
+  msgs.innerHTML += `<div class="chat-msg user"><div class="chat-avatar avatar-user">S</div><div class="chat-bubble chat-bubble-user">${val}</div></div>`;
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => {
+    const reply = aiReplies[replyIndex % aiReplies.length]; replyIndex++;
+    msgs.innerHTML += `<div class="chat-msg"><div class="chat-avatar avatar-ai">AI</div><div class="chat-bubble chat-bubble-ai">${reply}</div></div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 800);
+}
+
+// Chart hover labels
+document.querySelectorAll('.cb').forEach(bar => {
+  bar.title = bar.dataset.val + ' clicks';
+  bar.addEventListener('mouseenter', () => { bar.style.opacity='1'; bar.style.background='var(--coral)'; });
+  bar.addEventListener('mouseleave', () => { if(!bar.classList.contains('active')){ bar.style.opacity=''; bar.style.background=''; } });
+});
+</script>
+
+<!-- PT STATUS POPOVER -->
+<div class="pt-pop" id="pt-pop-status">
+  <div class="pt-pop-item" onclick="ptApplyStatus('inprogress')"><div class="pt-pop-dot" style="background:#2563EB"></div>In progress</div>
+  <div class="pt-pop-item" onclick="ptApplyStatus('todo')">      <div class="pt-pop-dot" style="background:#71717A"></div>To do</div>
+  <div class="pt-pop-item" onclick="ptApplyStatus('blocked')">   <div class="pt-pop-dot" style="background:#DC2626"></div>Blocked</div>
+  <div class="pt-pop-item" onclick="ptApplyStatus('done')">      <div class="pt-pop-dot" style="background:#16A34A"></div>Done</div>
+</div>
+
+<!-- PT NOTES DRAWER -->
+<div class="pt-drawer-overlay" id="pt-drawer-overlay" onclick="ptCloseDrawer()"></div>
+<div class="pt-drawer" id="pt-drawer">
+  <div class="pt-drawer-hd">
+    <div>
+      <div class="pt-drawer-label">Notes</div>
+      <div class="pt-drawer-task" id="pt-drawer-task"></div>
+    </div>
+    <button class="pt-drawer-close" onclick="ptCloseDrawer()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <div class="pt-drawer-body">
+    <div>
+      <div class="pt-drawer-slabel">Notes &amp; context</div>
+      <textarea class="pt-drawer-ta" id="pt-drawer-ta" placeholder="Add context, links, decisions, or anything relevant…"></textarea>
+    </div>
+    <div class="pt-drawer-meta" id="pt-drawer-meta"></div>
+  </div>
+  <div class="pt-drawer-foot">
+    <button class="pt-drawer-cancel" onclick="ptCloseDrawer()">Cancel</button>
+    <button class="pt-drawer-save" onclick="ptSaveDrawer()">Save notes</button>
+  </div>
+</div>
+
+<!-- PT ADD TASK MODAL -->
+<div class="pt-overlay" id="pt-overlay" onclick="if(event.target===this)ptCloseModal()">
+  <div class="pt-modal">
+    <div class="pt-mhd">
+      <span class="pt-mhd-title">Add task — Bloom &amp; Co</span>
+      <button class="pt-mclose" onclick="ptCloseModal()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="pt-mbody">
+      <div class="pt-mf"><label>Task</label><input id="pt-m-title" type="text" placeholder="What needs to be done?"></div>
+      <div class="pt-mf-row">
+        <div class="pt-mf">
+          <label>Status</label>
+          <select id="pt-m-status">
+            <option value="inprogress">In progress</option>
+            <option value="todo" selected>To do</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </div>
+        <div class="pt-mf"><label>Due date</label><input id="pt-m-due" type="date" value="2026-03-01"></div>
+  

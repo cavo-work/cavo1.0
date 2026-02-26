@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generate Report — Bloom & Co — Cavo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --coral: #E8503A; --coral-light: #F06548; --coral-bg: #FEF0ED; --coral-border: #FAD0C8;
+  --navy: #1F3864; --navy-border: #2D4880;
+  --zinc-950: #09090B; --zinc-900: #18181B; --zinc-800: #27272A; --zinc-700: #3F3F46;
+  --zinc-600: #52525B; --zinc-500: #71717A; --zinc-400: #A1A1AA; --zinc-300: #D4D4D8;
+  --zinc-200: #E4E4E7; --zinc-100: #F4F4F5; --zinc-50: #FAFAFA; --white: #FFFFFF;
+  --green: #16A34A; --green-bg: #F0FDF4; --green-border: #BBF7D0;
+  --amber: #D97706; --amber-bg: #FFFBEB;
+  --blue: #2563EB; --blue-bg: #EFF6FF;
+  --sidebar-w: 224px; --topbar-h: 56px;
+  --r: 8px; --r-sm: 5px; --r-lg: 12px;
+  --sh: 0 1px 3px rgba(0,0,0,0.06), 0 1px 6px rgba(0,0,0,0.04);
+  --sh-md: 0 4px 16px rgba(0,0,0,0.08);
+  --sh-lg: 0 8px 32px rgba(0,0,0,0.10);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Geist',-apple-system,sans-serif;background:var(--zinc-50);color:var(--zinc-900);-webkit-font-smoothing:antialiased;display:flex;}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);height:100vh;background:var(--navy);display:flex;flex-direction:column;flex-shrink:0;}
+.sidebar-logo{height:var(--topbar-h);display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--navy-border);flex-shrink:0;}
+.sidebar-logo-text{font-size:18px;font-weight:700;letter-spacing:-0.5px;color:var(--white);}
+.sidebar-logo-text span{color:var(--coral);}
+.sidebar-nav{flex:1;padding:10px 12px;}
+.nav-label{font-size:10px;font-weight:600;color:rgba(255,255,255,0.28);text-transform:uppercase;letter-spacing:0.8px;padding:0 8px;margin:10px 0 4px;display:block;}
+.nav-divider{height:1px;background:rgba(255,255,255,0.07);margin:8px 0;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--r-sm);cursor:pointer;transition:all 0.13s;margin-bottom:1px;}
+.nav-item svg{width:15px;height:15px;stroke:rgba(255,255,255,0.4);fill:none;stroke-width:1.8;flex-shrink:0;}
+.nav-item span{font-size:13.5px;font-weight:500;color:rgba(255,255,255,0.5);}
+.nav-item:hover{background:rgba(255,255,255,0.07);}
+.nav-item:hover svg{stroke:rgba(255,255,255,0.8);}
+.nav-item:hover span{color:rgba(255,255,255,0.9);}
+.nav-item.active{background:rgba(232,80,58,0.18);}
+.nav-item.active svg{stroke:var(--coral);}
+.nav-item.active span{color:var(--white);font-weight:600;}
+.nav-badge{margin-left:auto;background:rgba(232,80,58,0.25);color:var(--coral);font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:100px;}
+.sidebar-plan{margin:8px 12px 16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r);padding:12px;flex-shrink:0;}
+.plan-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+.plan-name{font-size:12px;font-weight:600;color:rgba(255,255,255,0.7);}
+.plan-tag{font-size:10px;font-weight:600;background:rgba(232,80,58,0.2);color:var(--coral);padding:2px 7px;border-radius:100px;}
+.plan-bar-track{height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;}
+.plan-bar-fill{height:100%;background:var(--coral);border-radius:2px;width:57%;}
+.sidebar-user{border-top:1px solid var(--navy-border);padding:12px;display:flex;align-items:center;gap:9px;cursor:pointer;flex-shrink:0;}
+.user-avatar{width:30px;height:30px;background:var(--coral);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--white);flex-shrink:0;}
+.user-info{min-width:0;flex:1;}
+.user-name{font-size:13px;font-weight:600;color:rgba(255,255,255,0.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.user-email{font-size:11px;color:rgba(255,255,255,0.32);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.user-cog{width:14px;height:14px;stroke:rgba(255,255,255,0.28);fill:none;stroke-width:1.8;flex-shrink:0;}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+.topbar{height:var(--topbar-h);background:var(--white);border-bottom:1px solid var(--zinc-200);display:flex;align-items:center;justify-content:space-between;padding:0 28px;flex-shrink:0;}
+.topbar-breadcrumb{display:flex;align-items:center;gap:8px;font-size:14px;}
+.bc-back{color:var(--zinc-400);cursor:pointer;font-weight:500;transition:color 0.13s;}
+.bc-back:hover{color:var(--zinc-700);}
+.bc-sep{color:var(--zinc-300);}
+.bc-current{font-weight:600;color:var(--zinc-950);}
+
+/* STEP PROGRESS */
+.progress-bar{background:var(--white);border-bottom:1px solid var(--zinc-200);padding:0 28px;display:flex;align-items:center;gap:0;flex-shrink:0;}
+.step-item{display:flex;align-items:center;gap:0;flex-shrink:0;}
+.step-inner{display:flex;align-items:center;gap:8px;padding:14px 16px 14px 0;}
+.step-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;transition:all 0.2s;}
+.step-num.done{background:var(--green);color:var(--white);}
+.step-num.active{background:var(--coral);color:var(--white);}
+.step-num.pending{background:var(--zinc-200);color:var(--zinc-500);}
+.step-label{font-size:13px;font-weight:500;transition:color 0.2s;}
+.step-label.done{color:var(--zinc-500);}
+.step-label.active{color:var(--zinc-950);font-weight:600;}
+.step-label.pending{color:var(--zinc-400);}
+.step-arrow{color:var(--zinc-300);font-size:13px;padding:0 4px;}
+
+/* CONTENT */
+.content{flex:1;overflow-y:auto;padding:32px 28px;}
+.content::-webkit-scrollbar{width:5px;}
+.content::-webkit-scrollbar-thumb{background:var(--zinc-200);border-radius:3px;}
+
+/* PANELS */
+.step-panel{display:none;}
+.step-panel.active{display:block;}
+
+/* STEP 1 — DATE & SETTINGS */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:640px;margin-bottom:28px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group label{font-size:13px;font-weight:500;color:var(--zinc-700);}
+.form-group input,.form-group select{padding:9px 12px;font-family:'Geist',sans-serif;font-size:13.5px;color:var(--zinc-900);border:1px solid var(--zinc-300);border-radius:var(--r-sm);outline:none;transition:border-color 0.15s;background:var(--white);}
+.form-group input:focus,.form-group select:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(232,80,58,0.1);}
+.form-group .hint{font-size:11.5px;color:var(--zinc-400);}
+
+.preview-includes{background:var(--white);border:1px solid var(--zinc-200);border-radius:var(--r-lg);padding:20px;max-width:640px;margin-bottom:28px;box-shadow:var(--sh);}
+.preview-includes h3{font-size:13.5px;font-weight:600;color:var(--zinc-800);margin-bottom:14px;}
+.include-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--zinc-100);}
+.include-item:last-child{border-bottom:none;}
+.include-icon{width:28px;height:28px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.include-icon svg{width:13px;height:13px;fill:none;stroke-width:2;}
+.include-icon.gsc{background:var(--blue-bg);}
+.include-icon.gsc svg{stroke:var(--blue);}
+.include-icon.ga{background:#FEF3C7;}
+.include-icon.ga svg{stroke:#B45309;}
+.include-icon.kw{background:var(--coral-bg);}
+.include-icon.kw svg{stroke:var(--coral);}
+.include-icon.audit{background:var(--amber-bg);}
+.include-icon.audit svg{stroke:var(--amber);}
+.include-label{font-size:13px;color:var(--zinc-700);flex:1;}
+.include-status{font-size:12px;color:var(--zinc-400);}
+
+/* STEP 2 — GENERATING */
+.generating-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 0;text-align:center;}
+.gen-spinner{width:48px;height:48px;border:3px solid var(--zinc-200);border-top-color:var(--coral);border-radius:50%;animation:spin 0.8s linear infinite;margin-bottom:24px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.gen-title{font-size:18px;font-weight:700;color:var(--zinc-950);letter-spacing:-0.4px;margin-bottom:8px;}
+.gen-sub{font-size:14px;color:var(--zinc-500);margin-bottom:32px;}
+.gen-steps{display:flex;flex-direction:column;gap:8px;width:100%;max-width:340px;}
+.gen-step{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--r);background:var(--white);border:1px solid var(--zinc-200);text-align:left;}
+.gen-step svg{width:15px;height:15px;fill:none;stroke-width:2;flex-shrink:0;}
+.gen-step-label{font-size:13px;font-weight:500;}
+.gen-step.done svg{stroke:var(--green);}
+.gen-step.done .gen-step-label{color:var(--zinc-500);}
+.gen-step.running svg{stroke:var(--coral);animation:pulse 1s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.gen-step.running .gen-step-label{color:var(--zinc-900);}
+.gen-step.pending svg{stroke:var(--zinc-300);}
+.gen-step.pending .gen-step-label{color:var(--zinc-400);}
+
+/* STEP 3 — PREVIEW & EDIT */
+.preview-layout{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start;}
+.preview-doc{background:var(--white);border:1px solid var(--zinc-200);border-radius:var(--r-lg);box-shadow:var(--sh-md);overflow:hidden;}
+.preview-doc-header{background:var(--navy);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;}
+.preview-doc-logo{font-size:16px;font-weight:700;color:var(--white);letter-spacing:-0.4px;}
+.preview-doc-logo span{color:var(--coral);}
+.preview-doc-client{font-size:12px;color:rgba(255,255,255,0.5);margin-top:2px;}
+.preview-doc-body{padding:24px;}
+.preview-section{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--zinc-100);}
+.preview-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.preview-section-label{font-size:10px;font-weight:600;color:var(--zinc-400);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px;}
+.preview-narrative{font-size:13.5px;color:var(--zinc-600);line-height:1.75;}
+.preview-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;}
+.pm{background:var(--zinc-50);border:1px solid var(--zinc-200);border-radius:var(--r-sm);padding:12px 14px;}
+.pm-label{font-size:11px;color:var(--zinc-400);font-weight:500;margin-bottom:3px;}
+.pm-val{font-size:20px;font-weight:700;color:var(--zinc-950);letter-spacing:-0.5px;}
+.pm-delta{font-size:11px;font-weight:500;}
+.pm-delta.up{color:var(--green);}
+.pm-delta.down{color:var(--red);}
+
+/* EDIT PANEL */
+.edit-panel{background:var(--white);border:1px solid var(--zinc-200);border-radius:var(--r-lg);box-shadow:var(--sh);position:sticky;top:0;}
+.edit-panel-header{padding:16px 18px;border-bottom:1px solid var(--zinc-200);}
+.edit-panel-title{font-size:14px;font-weight:600;color:var(--zinc-950);margin-bottom:2px;}
+.edit-panel-sub{font-size:12px;color:var(--zinc-400);}
+.edit-panel-body{padding:16px 18px;display:flex;flex-direction:column;gap:14px;}
+.edit-group label{display:block;font-size:12px;font-weight:600;color:var(--zinc-600);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;}
+.edit-group textarea{width:100%;padding:10px 12px;font-family:'Geist',sans-serif;font-size:13px;color:var(--zinc-700);border:1px solid var(--zinc-300);border-radius:var(--r-sm);outline:none;resize:vertical;line-height:1.6;transition:border-color 0.15s;}
+.edit-group textarea:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(232,80,58,0.1);}
+.btn-regenerate{display:flex;align-items:center;gap:6px;padding:7px 12px;font-family:'Geist',sans-serif;font-size:12.5px;font-weight:500;color:var(--zinc-600);background:var(--zinc-50);border:1px solid var(--zinc-200);border-radius:var(--r-sm);cursor:pointer;transition:all 0.13s;width:100%;justify-content:center;}
+.btn-regenerate:hover{background:var(--zinc-100);color:var(--zinc-900);}
+.btn-regenerate svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;}
+.edit-panel-footer{padding:16px 18px;border-top:1px solid var(--zinc-200);display:flex;flex-direction:column;gap:8px;}
+
+/* STEP 4 — SEND */
+.send-wrap{max-width:560px;}
+.send-card{background:var(--white);border:1px solid var(--zinc-200);border-radius:var(--r-lg);box-shadow:var(--sh);margin-bottom:16px;overflow:hidden;}
+.send-card-header{padding:14px 18px;border-bottom:1px solid var(--zinc-100);font-size:13.5px;font-weight:600;color:var(--zinc-800);}
+.send-detail{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--zinc-100);}
+.send-detail:last-child{border-bottom:none;}
+.send-detail-label{font-size:12.5px;color:var(--zinc-400);width:80px;flex-shrink:0;}
+.send-detail-value{font-size:13px;color:var(--zinc-700);font-weight:500;}
+.send-detail-value.email{color:var(--blue);}
+.send-success{display:none;flex-direction:column;align-items:center;padding:48px 24px;text-align:center;}
+.send-success.show{display:flex;}
+.send-success-icon{width:56px;height:56px;background:var(--green-bg);border:2px solid var(--green-border);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.send-success-icon svg{width:24px;height:24px;stroke:var(--green);fill:none;stroke-width:2.5;}
+.send-success h2{font-size:20px;font-weight:700;color:var(--zinc-950);letter-spacing:-0.4px;margin-bottom:8px;}
+.send-success p{font-size:14px;color:var(--zinc-500);line-height:1.65;}
+
+/* BOTTOM NAV */
+.bottom-nav{background:var(--white);border-top:1px solid var(--zinc-200);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.bottom-nav-left{display:flex;align-items:center;gap:8px;}
+.btn-back{padding:8px 16px;font-family:'Geist',sans-serif;font-size:13.5px;font-weight:500;color:var(--zinc-600);background:var(--white);border:1px solid var(--zinc-200);border-radius:var(--r-sm);cursor:pointer;transition:all 0.13s;display:flex;align-items:center;gap:6px;}
+.btn-back:hover{background:var(--zinc-50);color:var(--zinc-900);}
+.btn-back svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
+.btn-next{padding:9px 22px;font-family:'Geist',sans-serif;font-size:13.5px;font-weight:600;color:var(--white);background:var(--coral);border:none;border-radius:var(--r-sm);cursor:pointer;transition:all 0.13s;display:flex;align-items:center;gap:7px;}
+.btn-next:hover{background:var(--coral-light);}
+.btn-next svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
+.btn-next:disabled{background:var(--zinc-300);cursor:not-allowed;}
+.step-counter{font-size:12.5px;color:var(--zinc-400);}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--zinc-900);color:var(--white);padding:11px 16px;border-radius:var(--r);font-size:13px;font-weight:500;box-shadow:var(--sh-lg);z-index:200;display:flex;align-items:center;gap:9px;transform:translateY(70px);opacity:0;transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast svg{width:15px;height:15px;stroke:var(--green);fill:none;stroke-width:2.5;flex-shrink:0;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo"><div class="sidebar-logo-text">cav<span>o</span></div></div>
+  <nav class="sidebar-nav">
+    <span class="nav-label">Menu</span>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Dashboard</span></div>
+    <div class="nav-item active"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Projects</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Reports</span><span class="nav-badge">3</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><span>Tasks</span><span class="nav-badge">7</span></div>
+    <div class="nav-divider"></div>
+    <span class="nav-label">Account</span>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Settings</span></div>
+  </nav>
+  <div class="sidebar-plan">
+    <div class="plan-row"><span class="plan-name">Growth plan</span><span class="plan-tag">Active</span></div>
+    <div class="plan-bar-track"><div class="plan-bar-fill"></div></div>
+  </div>
+  <div class="sidebar-user">
+    <div class="user-avatar">S</div>
+    <div class="user-info"><div class="user-name">Sarah Mitchell</div><div class="user-email">sarah@freelanceseo.co</div></div>
+    <svg class="user-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+  </div>
+</aside>
+
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-breadcrumb">
+      <span class="bc-back" onclick="window.location='cavo_dashboard.html'">Dashboard</span>
+      <span class="bc-sep">/</span>
+      <span class="bc-back" onclick="window.location='cavo_project.html'">Bloom & Co</span>
+      <span class="bc-sep">/</span>
+      <span class="bc-current">Generate report</span>
+    </div>
+  </div>
+
+  <!-- STEP PROGRESS -->
+  <div class="progress-bar">
+    <div class="step-item">
+      <div class="step-inner">
+        <div class="step-num active" id="snum1">1</div>
+        <span class="step-label active" id="slabel1">Settings</span>
+      </div>
+      <span class="step-arrow">›</span>
+    </div>
+    <div class="step-item">
+      <div class="step-inner">
+        <div class="step-num pending" id="snum2">2</div>
+        <span class="step-label pending" id="slabel2">Generate</span>
+      </div>
+      <span class="step-arrow">›</span>
+    </div>
+    <div class="step-item">
+      <div class="step-inner">
+        <div class="step-num pending" id="snum3">3</div>
+        <span class="step-label pending" id="slabel3">Review & edit</span>
+      </div>
+      <span class="step-arrow">›</span>
+    </div>
+    <div class="step-item">
+      <div class="step-inner">
+        <div class="step-num pending" id="snum4">4</div>
+        <span class="step-label pending" id="slabel4">Send</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- STEP 1: SETTINGS -->
+    <div class="step-panel active" id="step1">
+      <h2 style="font-size:17px;font-weight:700;color:var(--zinc-950);letter-spacing:-0.4px;margin-bottom:4px;">Report settings</h2>
+      <p style="font-size:13.5px;color:var(--zinc-500);margin-bottom:24px;">Choose the reporting period and what to include. Claude will write the narrative automatically.</p>
+
+      <div class="settings-grid">
+        <div class="form-group">
+          <label>Date from</label>
+          <input type="date" value="2026-01-01">
+        </div>
+        <div class="form-group">
+          <label>Date to</label>
+          <input type="date" value="2026-01-31">
+        </div>
+        <div class="form-group">
+          <label>Report type</label>
+          <select>
+            <option>Monthly report</option>
+            <option>Quarterly report</option>
+            <option>On-demand report</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Client email</label>
+          <input type="email" value="sarah@bloomandco.ie">
+          <span class="hint">Report PDF will be sent to this address</span>
+        </div>
+      </div>
+
+      <div class="preview-includes">
+        <h3>What will be included</h3>
+        <div class="include-item">
+          <div class="include-icon gsc"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <span class="include-label">Google Search Console data — clicks, impressions, CTR, position</span>
+          <span class="include-status" style="color:var(--green);font-weight:500;">Connected ✓</span>
+        </div>
+        <div class="include-item">
+          <div class="include-icon ga"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <span class="include-label">Google Analytics 4 — sessions, users, bounce rate, conversions</span>
+          <span class="include-status" style="color:var(--green);font-weight:500;">Connected ✓</span>
+        </div>
+        <div class="include-item">
+          <div class="include-icon kw"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v3l2 2"/></svg></div>
+          <span class="include-label">Keyword positions — 6 tracked keywords with movement</span>
+          <span class="include-status" style="color:var(--green);font-weight:500;">Ready ✓</span>
+        </div>
+        <div class="include-item">
+          <div class="include-icon audit"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+          <span class="include-label">Audit summary — 3 critical issues, 8 warnings from last crawl</span>
+          <span class="include-status" style="color:var(--green);font-weight:500;">Audited 18 Feb ✓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: GENERATING -->
+    <div class="step-panel" id="step2">
+      <div class="generating-wrap">
+        <div class="gen-spinner" id="spinner"></div>
+        <div class="gen-title" id="gen-title">Fetching data…</div>
+        <div class="gen-sub" id="gen-sub">This usually takes 15–30 seconds</div>
+        <div class="gen-steps">
+          <div class="gen-step running" id="gstep1">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="gen-step-label">Fetching GSC data for January 2026</span>
+          </div>
+          <div class="gen-step pending" id="gstep2">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="gen-step-label">Fetching GA4 data for January 2026</span>
+          </div>
+          <div class="gen-step pending" id="gstep3">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="gen-step-label">Loading keyword positions</span>
+          </div>
+          <div class="gen-step pending" id="gstep4">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="gen-step-label">Claude writing report narrative</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: PREVIEW & EDIT -->
+    <div class="step-panel" id="step3">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+        <div>
+          <h2 style="font-size:17px;font-weight:700;color:var(--zinc-950);letter-spacing:-0.4px;margin-bottom:2px;">Review & edit</h2>
+          <p style="font-size:13px;color:var(--zinc-500);">Claude has written the narrative. Edit any section before sending.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--zinc-400);">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="20 6 9 17 4 12"/></svg>
+          AI narrative generated
+        </div>
+      </div>
+      <div class="preview-layout">
+        <!-- DOCUMENT PREVIEW -->
+        <div class="preview-doc">
+          <div class="preview-doc-header">
+            <div>
+              <div class="preview-doc-logo">cav<span>o</span></div>
+              <div class="preview-doc-client">Bloom & Co · SEO Report · January 2026</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px;color:rgba(255,255,255,0.4);">Prepared by</div>
+              <div style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.8);">Sarah Mitchell</div>
+            </div>
+          </div>
+          <div class="preview-doc-body">
+            <div class="preview-section">
+              <div class="preview-section-label">Overview</div>
+              <div class="preview-metrics">
+                <div class="pm"><div class="pm-label">Clicks</div><div class="pm-val">4,218</div><div class="pm-delta up">↑ 12% vs Dec</div></div>
+                <div class="pm"><div class="pm-label">Impressions</div><div class="pm-val">38.4k</div><div class="pm-delta up">↑ 8%</div></div>
+                <div class="pm"><div class="pm-label">Avg. CTR</div><div class="pm-val">11.0%</div><div class="pm-delta up">↑ 0.4pp</div></div>
+                <div class="pm"><div class="pm-label">Avg. position</div><div class="pm-val">14.3</div><div class="pm-delta up">↑ 2.1</div></div>
+              </div>
+              <p class="preview-narrative" id="narrative-overview">January was a strong month for Bloom & Co. Organic clicks grew 12% compared to December, reaching 4,218 — the highest monthly total since tracking began. Impressions rose 8% to 38,400, and average position improved by 2.1 places to 14.3. These gains reflect the meta description improvements completed in early January starting to show results in search.</p>
+            </div>
+            <div class="preview-section">
+              <div class="preview-section-label">Keywords</div>
+              <p class="preview-narrative" id="narrative-keywords">The standout movement this month was <strong>florist dublin</strong>, which climbed 3 positions to rank 4th — putting Bloom & Co on the first page for the highest-volume keyword in the tracked list (2,400 monthly searches). <strong>Birthday bouquet delivery</strong> rose 5 places to position 22 and is approaching page 2. <strong>Sympathy flowers ireland</strong> dropped 4 positions to 31 and should be monitored — this may be seasonal or reflect increased competition.</p>
+            </div>
+            <div class="preview-section">
+              <div class="preview-section-label">Next steps</div>
+              <p class="preview-narrative" id="narrative-next">Three priorities for February: fix the broken internal links flagged in the audit (this will help crawlability and may accelerate the positions currently stuck on page 2), compress the homepage images to improve Core Web Vitals, and consider creating a dedicated landing page targeting <strong>flower delivery dublin</strong> to capture more of the 1,600 monthly searches currently converting below their potential.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- EDIT PANEL -->
+        <div class="edit-panel">
+          <div class="edit-panel-header">
+            <div class="edit-panel-title">Edit narrative</div>
+            <div class="edit-panel-sub">Click any section to edit</div>
+          </div>
+          <div class="edit-panel-body">
+            <div class="edit-group">
+              <label>Overview section</label>
+              <textarea rows="5" oninput="syncNarrative('overview', this.value)">January was a strong month for Bloom & Co. Organic clicks grew 12% compared to December, reaching 4,218 — the highest monthly total since tracking began. Impressions rose 8% to 38,400, and average position improved by 2.1 places to 14.3. These gains reflect the meta description improvements completed in early January starting to show results in search.</textarea>
+            </div>
+            <div class="edit-group">
+              <label>Keywords section</label>
+              <textarea rows="5" oninput="syncNarrative('keywords', this.value)">The standout movement this month was florist dublin, which climbed 3 positions to rank 4th — putting Bloom & Co on the first page for the highest-volume keyword in the tracked list (2,400 monthly searches). Birthday bouquet delivery rose 5 places to position 22 and is approaching page 2. Sympathy flowers ireland dropped 4 positions to 31 and should be monitored — this may be seasonal or reflect increased competition.</textarea>
+            </div>
+            <div class="edit-group">
+              <label>Next steps section</label>
+              <textarea rows="5" oninput="syncNarrative('next', this.value)">Three priorities for February: fix the broken internal links flagged in the audit (this will help crawlability and may accelerate the positions currently stuck on page 2), compress the homepage images to improve Core Web Vitals, and consider creating a dedicated landing page targeting flower delivery dublin to capture more of the 1,600 monthly searches currently converting below their potential.</textarea>
+            </div>
+            <button class="btn-regenerate" onclick="showToast('Claude regenerating narrative…')">
+              <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+              Regenerate with Claude
+            </button>
+          </div>
+          <div class="edit-panel-footer">
+            <button class="btn-next" style="width:100%;justify-content:center;" onclick="goToStep(4)">
+              Save & continue to send
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="btn-back" style="width:100%;justify-content:center;" onclick="showToast('Report PDF downloaded')">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Download PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: SEND -->
+    <div class="step-panel" id="step4">
+      <div class="send-wrap" id="send-form">
+        <h2 style="font-size:17px;font-weight:700;color:var(--zinc-950);letter-spacing:-0.4px;margin-bottom:4px;">Send to client</h2>
+        <p style="font-size:13.5px;color:var(--zinc-500);margin-bottom:20px;">Review the details below, then send. You'll receive a BCC copy.</p>
+
+        <div class="send-card">
+          <div class="send-card-header">Email details</div>
+          <div class="send-detail">
+            <span class="send-detail-label">To</span>
+            <span class="send-detail-value email">sarah@bloomandco.ie</span>
+          </div>
+          <div class="send-detail">
+            <span class="send-detail-label">BCC</span>
+            <span class="send-detail-value email">sarah@freelanceseo.co</span>
+          </div>
+          <div class="send-detail">
+            <span class="send-detail-label">From</span>
+            <span class="send-detail-value">reports@cavo.work</span>
+          </div>
+          <div class="send-detail">
+            <span class="send-detail-label">Subject</span>
+            <span class="send-detail-value">SEO Report — Bloom & Co — January 2026</span>
+          </div>
+          <div class="send-detail">
+            <span class="send-detail-label">Attachment</span>
+            <span class="send-detail-value">Bloom & Co — SEO Report January 2026.pdf</span>
+          </div>
+        </div>
+
+        <div class="send-card">
+          <div class="send-card-header">Also saved to</div>
+          <div class="send-detail">
+            <span class="send-detail-label">Drive</span>
+            <span class="send-detail-value" style="color:var(--green);">Bloom & Co — SEO / ✓ PDF uploaded</span>
+          </div>
+          <div class="send-detail">
+            <span class="send-detail-label">Cavo</span>
+            <span class="send-detail-value" style="color:var(--green);">✓ Saved to Reports tab</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="send-success" id="send-success">
+        <div class="send-success-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <h2>Report sent</h2>
+        <p>The January 2026 report for Bloom & Co has been sent to <strong>sarah@bloomandco.ie</strong>.<br>You have a BCC copy in your inbox. The PDF is saved to their Drive folder and the Reports tab.</p>
+        <div style="margin-top:24px;display:flex;gap:10px;">
+          <a href="cavo_project.html" style="text-decoration:none;" onclick="sessionStorage.setItem('activeTab','reports')"><button class="btn-next">View in Reports</button></a>
+          <a href="cavo_project.html" style="text-decoration:none;"><button class="btn-back">Back to project</button></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <div class="bottom-nav-left">
+      <button class="btn-back" id="btn-back" style="display:none" onclick="prevStep()">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
+      </button>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <span class="step-counter" id="step-counter">Step 1 of 4</span>
+      <button class="btn-next" id="btn-next" onclick="nextStep()">
+        Continue
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span id="toast-msg"></span></div>
+
+<script>
+let currentStep = 1;
+const totalSteps = 4;
+
+function updateStepUI() {
+  for (let i = 1; i <= totalSteps; i++) {
+    const num = document.getElementById('snum' + i);
+    const label = document.getElementById('slabel' + i);
+    if (i < currentStep) {
+      num.className = 'step-num done';
+      num.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>`;
+      label.className = 'step-label done';
+    } else if (i === currentStep) {
+      num.className = 'step-num active';
+      num.textContent = i;
+      label.className = 'step-label active';
+    } else {
+      num.className = 'step-num pending';
+      num.textContent = i;
+      label.className = 'step-label pending';
+    }
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('step' + currentStep).classList.add('active');
+  }
+  document.getElementById('step-counter').textContent = `Step ${currentStep} of ${totalSteps}`;
+  document.getElementById('btn-back').style.display = currentStep > 1 ? 'flex' : 'none';
+
+  const btnNext = document.getElementById('btn-next');
+  if (currentStep === 4) {
+    btnNext.textContent = 'Send report';
+    btnNext.innerHTML = 'Send report <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+  } else if (currentStep === 3) {
+    btnNext.style.display = 'none';
+  } else {
+    btnNext.style.display = 'flex';
+    btnNext.innerHTML = 'Continue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>';
+  }
+}
+
+function nextStep() {
+  if (currentStep === 4) { sendReport(); return; }
+  if (currentStep === 1) { currentStep = 2; updateStepUI(); runGeneration(); return; }
+  currentStep++;
+  updateStepUI();
+}
+
+function prevStep() {
+  if (currentStep > 1) { currentStep--; updateStepUI(); }
+}
+
+function goToStep(n) {
+  currentStep = n;
+  updateStepUI();
+}
+
+// Simulated generation sequence
+function runGeneration() {
+  const steps = ['gstep1','gstep2','gstep3','gstep4'];
+  const titles = ['Fetching GSC data…','Fetching GA4 data…','Loading keyword positions…','Claude writing narrative…'];
+  const subs = ['Pulling January 2026 data from Search Console','Pulling January 2026 data from Analytics 4','Fetching DataForSEO keyword positions','Generating professional report narrative'];
+  let i = 0;
+  function advance() {
+    if (i > 0) {
+      document.getElementById(steps[i-1]).className = 'gen-step done';
+      document.getElementById(steps[i-1]).querySelector('svg').innerHTML = '<polyline points="20 6 9 17 4 12"/>';
+    }
+    if (i < steps.length) {
+      document.getElementById(steps[i]).className = 'gen-step running';
+      document.getElementById('gen-title').textContent = titles[i];
+      document.getElementById('gen-sub').textContent = subs[i];
+      i++;
+      setTimeout(advance, i === steps.length ? 2000 : 1200);
+    } else {
+      document.getElementById('gen-title').textContent = 'Report ready';
+      document.getElementById('gen-sub').textContent = 'All data fetched and narrative written';
+      document.getElementById('spinner').style.borderTopColor = 'var(--green)';
+      setTimeout(() => { currentStep = 3; updateStepUI(); }, 800);
+    }
+  }
+  advance();
+}
+
+function sendReport() {
+  document.getElementById('send-form').style.display = 'none';
+  document.getElementById('send-success').classList.add('show');
+  document.getElementById('btn-next').style.display = 'none';
+  document.getElementById('btn-back').style.display = 'none';
+  document.getElementById('step-counter').textContent = 'Sent ✓';
+  showToast('Report sent to sarah@bloomandco.ie');
+}
+
+function syncNarrative(id, val) {
+  const el = document.getElementById('narrative-' + id);
+  if (el) el.textContent = val;
+}
+
+let tt;
+function showToast(msg) {
+  const t = document.getElementById('toast'); document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+updateStepUI();
+</script>
+</body>
+</html>

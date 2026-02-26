@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom & Co — SEO Report January 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Geist', -apple-system, sans-serif;
+  background: #E8EAF0;
+  -webkit-font-smoothing: antialiased;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+/* PDF PAGE SHELL */
+.pdf-page {
+  width: 794px;
+  min-height: 1123px;
+  background: #fff;
+  margin: 0 auto 32px;
+  box-shadow: 0 4px 40px rgba(0,0,0,0.12), 0 1px 6px rgba(0,0,0,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* PAGE 1 HEADER — modern editorial */
+.cover-header {
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #E4E4E7;
+}
+/* Top coral accent bar */
+.cover-header-accent {
+  height: 4px;
+  background: linear-gradient(90deg, #E8503A 0%, #F06548 60%, #FAD0C8 100%);
+}
+/* Fine grid lines for texture */
+.cover-header-inner {
+  padding: 32px 52px 30px;
+  position: relative;
+}
+.cover-header-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(90deg, #F4F4F5 0, #F4F4F5 1px, transparent 1px, transparent 80px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  position: relative;
+}
+.logo-text {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #1F3864;
+  text-transform: uppercase;
+}
+.logo-text span { color: #E8503A; }
+.header-meta { text-align: right; }
+.header-meta-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #A1A1AA;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 3px;
+}
+.header-meta-value {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #52525B;
+}
+/* Client + title block */
+.cover-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  position: relative;
+}
+.cover-client {
+  font-size: 30px;
+  font-weight: 700;
+  color: #09090B;
+  letter-spacing: -0.8px;
+  line-height: 1;
+}
+.cover-client-accent {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #E8503A;
+  margin-left: 4px;
+  margin-bottom: 5px;
+  vertical-align: bottom;
+}
+.cover-period {
+  font-size: 12px;
+  color: #71717A;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  text-align: right;
+}
+.cover-period strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #27272A;
+  margin-bottom: 2px;
+}
+/* Bottom tag strip */
+.cover-tags {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+  position: relative;
+}
+.cover-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.cover-tag-gsc { background: #EFF6FF; color: #2563EB; border: 1px solid #BFDBFE; }
+.cover-tag-ga  { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+.cover-tag-kw  { background: #F5F3FF; color: #7C3AED; border: 1px solid #DDD6FE; }
+.cover-tag-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* PAGE 2 / 3 slim page header strip */
+.page-header-strip {
+  background: #fff;
+  border-bottom: 1px solid #E4E4E7;
+  padding: 0 52px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+.page-header-strip::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #E8503A 0%, #F06548 60%, #FAD0C8 100%);
+}
+.phs-logo {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #1F3864;
+  text-transform: uppercase;
+}
+.phs-logo span { color: #E8503A; }
+.phs-client {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #27272A;
+}
+.phs-period {
+  font-size: 11px;
+  color: #A1A1AA;
+}
+
+/* BODY */
+.pdf-body { padding: 36px 52px 60px; }
+
+/* SECTION */
+.section { margin-bottom: 30px; }
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #E8503A;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #E4E4E7;
+}
+
+/* METRICS GRID */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.metric-box {
+  background: #FAFAFA;
+  border: 1px solid #E4E4E7;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.metric-box-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #71717A;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+.metric-box-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #09090B;
+  letter-spacing: -0.8px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.metric-box-delta {
+  font-size: 11px;
+  font-weight: 500;
+}
+.delta-up { color: #16A34A; }
+.delta-down { color: #DC2626; }
+.delta-neutral { color: #A1A1AA; }
+
+/* NARRATIVE */
+.narrative {
+  font-size: 12.5px;
+  color: #52525B;
+  line-height: 1.72;
+}
+.narrative p { margin-bottom: 8px; }
+.narrative p:last-child { margin-bottom: 0; }
+.narrative strong { color: #27272A; font-weight: 600; }
+
+/* CHART VISUAL */
+.chart-bars-wrap {
+  background: #FAFAFA;
+  border: 1px solid #E4E4E7;
+  border-radius: 8px;
+  padding: 14px 14px 8px;
+  margin-bottom: 14px;
+}
+.chart-bars-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #71717A;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 60px;
+}
+.bar {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  background: #E4E4E7;
+}
+.bar.current { background: #E8503A; }
+.chart-xlabels {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+.chart-xlabel {
+  flex: 1;
+  font-size: 8.5px;
+  color: #A1A1AA;
+  text-align: center;
+}
+
+/* TWO-COL DATA LAYOUT */
+.two-col-tables {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.data-panel {
+  background: #FAFAFA;
+  border: 1px solid #E4E4E7;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.data-panel-header {
+  padding: 10px 12px;
+  border-bottom: 1px solid #E4E4E7;
+  background: #fff;
+}
+.data-panel-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #27272A;
+}
+.data-panel-sub {
+  font-size: 9.5px;
+  color: #A1A1AA;
+  margin-top: 1px;
+}
+
+/* SMALL TABLE */
+.sm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+.sm-table th {
+  text-align: left;
+  font-size: 9px;
+  font-weight: 700;
+  color: #A1A1AA;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #F4F4F5;
+  background: #FAFAFA;
+}
+.sm-table th:not(:first-child) { text-align: right; }
+.sm-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #F4F4F5;
+  color: #3F3F46;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 0;
+}
+.sm-table td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; max-width: none; }
+.sm-table tr:last-child td { border-bottom: none; }
+
+/* KEYWORD TABLE */
+.kw-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.kw-table th {
+  text-align: left;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #71717A;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 10px;
+  border-bottom: 1.5px solid #E4E4E7;
+}
+.kw-table th:not(:first-child) { text-align: right; }
+.kw-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #F4F4F5;
+  color: #3F3F46;
+}
+.kw-table td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.kw-table tr:last-child td { border-bottom: none; }
+.pos-good { color: #16A34A; font-weight: 700; }
+.pos-mid { color: #D97706; font-weight: 700; }
+.pos-low { color: #A1A1AA; font-weight: 600; }
+.move-up { color: #16A34A; font-size: 11px; }
+.move-down { color: #DC2626; font-size: 11px; }
+.move-flat { color: #A1A1AA; font-size: 11px; }
+
+/* DIFF PILL */
+.diff-pill {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.diff-easy { background: #F0FDF4; color: #16A34A; }
+.diff-mid  { background: #FFFBEB; color: #D97706; }
+.diff-hard { background: #FEF2F2; color: #DC2626; }
+
+/* CHANNEL PILL */
+.ch-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+.ch-organic  { background: #EFF6FF; color: #2563EB; }
+.ch-paid     { background: #FFFBEB; color: #B45309; }
+.ch-direct   { background: #F4F4F5; color: #52525B; }
+.ch-referral { background: #F5F3FF; color: #7C3AED; }
+.ch-social   { background: #FDF2F8; color: #DB2777; }
+.ch-email    { background: #F0FDF4; color: #16A34A; }
+
+/* ISSUES LIST */
+.issue-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #F4F4F5;
+}
+.issue-item:last-child { border-bottom: none; }
+.issue-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.dot-critical { background: #DC2626; }
+.dot-warning  { background: #D97706; }
+.issue-title { font-size: 12.5px; font-weight: 600; color: #27272A; margin-bottom: 2px; }
+.issue-desc  { font-size: 11.5px; color: #71717A; line-height: 1.5; }
+
+/* TASKS DONE LIST */
+.task-done-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #F4F4F5;
+}
+.task-done-item:last-child { border-bottom: none; }
+.task-done-check {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #16A34A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.task-done-check svg {
+  width: 10px; height: 10px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 2.5;
+}
+.task-done-title { font-size: 12.5px; font-weight: 600; color: #27272A; margin-bottom: 2px; }
+.task-done-meta  { font-size: 11px; color: #A1A1AA; display: flex; gap: 8px; align-items: center; }
+.task-done-src   { padding: 1px 6px; border-radius: 4px; font-size: 9.5px; font-weight: 600; }
+.src-audit       { background: #FEF0ED; color: #E8503A; }
+.src-manual      { background: #F4F4F5; color: #71717A; }
+.task-done-date  { color: #16A34A; font-weight: 500; }
+
+/* FOOTER */
+.pdf-footer {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 38px;
+  background: #FAFAFA;
+  border-top: 1px solid #E4E4E7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 52px;
+}
+.footer-text  { font-size: 10px; color: #A1A1AA; }
+.footer-brand { font-size: 10px; font-weight: 700; color: #1F3864; letter-spacing: 0.4px; text-transform: uppercase; }
+.footer-brand span { color: #E8503A; }
+
+/* PAGE LABEL */
+.page-label {
+  position: absolute;
+  top: 12px; right: 14px;
+  font-size: 9px;
+  color: #D4D4D8;
+  letter-spacing: 0.5px;
+}
+
+/* SUMMARY CARD */
+.summary-card {
+  background: #F4F6FB;
+  border: 1px solid #D8DFF0;
+  border-left: 3px solid #1F3864;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.summary-card-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1F3864;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.summary-card-text {
+  font-size: 12.5px;
+  color: #52525B;
+  line-height: 1.65;
+}
+
+/* GA GRID */
+.ga-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* NEXT STEPS */
+.next-step-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 9px 0;
+  border-bottom: 1px solid #F4F4F5;
+}
+.next-step-item:last-child { border-bottom: none; }
+.ns-num {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #1F3864;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ns-title { font-size: 12.5px; font-weight: 600; color: #27272A; margin-bottom: 2px; }
+.ns-desc  { font-size: 11.5px; color: #71717A; line-height: 1.5; }
+
+/* CHANNEL SOURCE TABLE */
+.ch-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+.ch-table th {
+  text-align: left;
+  font-size: 9px;
+  font-weight: 700;
+  color: #A1A1AA;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #E4E4E7;
+}
+.ch-table th:not(:first-child):not(:nth-child(2)) { text-align: right; }
+.ch-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #F4F4F5;
+  color: #3F3F46;
+}
+.ch-table td:not(:first-child):not(:nth-child(2)) { text-align: right; font-variant-numeric: tabular-nums; }
+.ch-table tr:last-child td { border-bottom: none; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* SPARK BAR */
+.src-bar-track { width: 48px; height: 4px; background: #E4E4E7; border-radius: 2px; overflow: hidden; display: inline-block; vertical-align: middle; }
+.src-bar-fill  { height: 100%; border-radius: 2px; }
+
+/* INSIGHT BOX */
+.insight-box {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 11.5px;
+  color: #166534;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+.insight-box strong { font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  PAGE 1 — OVERVIEW + GSC                                   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="pdf-page">
+  <span class="page-label">Page 1 of 3</span>
+
+  <!-- HEADER -->
+  <div class="cover-header">
+    <div class="cover-header-accent"></div>
+    <div class="cover-header-inner">
+      <div class="header-top">
+        <div class="logo-text">cav<span>o</span></div>
+        <div class="header-meta">
+          <div class="header-meta-label">Prepared by</div>
+          <div class="header-meta-value">Sarah Mitchell</div>
+          <div class="header-meta-value" style="margin-top:1px;font-size:11px;color:#A1A1AA;">sarah@freelanceseo.co</div>
+        </div>
+      </div>
+      <div class="cover-title-row">
+        <div>
+          <div class="cover-client">Bloom &amp; Co<span class="cover-client-accent"></span></div>
+        </div>
+        <div class="cover-period">
+          <strong>SEO Performance Report</strong>
+          January 2026
+        </div>
+      </div>
+      <div class="cover-tags">
+        <span class="cover-tag cover-tag-gsc"><span class="cover-tag-dot"></span>Google Search Console</span>
+        <span class="cover-tag cover-tag-ga"><span class="cover-tag-dot"></span>Google Analytics 4</span>
+        <span class="cover-tag cover-tag-kw"><span class="cover-tag-dot"></span>Keywords &amp; Audit</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pdf-body">
+
+    <!-- SUMMARY -->
+    <div class="section">
+      <div class="section-title">Summary</div>
+      <div class="summary-card">
+        <div class="summary-card-title">Key takeaway</div>
+        <div class="summary-card-text">January was the strongest month on record for Bloom &amp; Co's organic search performance. Clicks reached 4,218 — up 12% — driven by <strong>florist dublin</strong> entering the top 5 for the first time. Conversions rose 18% to 142. Three technical issues flagged in the audit need attention in February to sustain this momentum.</div>
+      </div>
+    </div>
+
+    <!-- SEARCH PERFORMANCE — GSC METRICS -->
+    <div class="section">
+      <div class="section-title">Search Performance (Google Search Console)</div>
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-box-label">Clicks</div>
+          <div class="metric-box-value">4,218</div>
+          <div class="metric-box-delta delta-up">↑ 12% vs December</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Impressions</div>
+          <div class="metric-box-value">38.4k</div>
+          <div class="metric-box-delta delta-up">↑ 8% vs December</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Avg. CTR</div>
+          <div class="metric-box-value">11.0%</div>
+          <div class="metric-box-delta delta-up">↑ 0.4pp</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Avg. position</div>
+          <div class="metric-box-value">14.3</div>
+          <div class="metric-box-delta delta-up">↑ 2.1 places</div>
+        </div>
+      </div>
+
+      <!-- Monthly clicks bar chart -->
+      <div class="chart-bars-wrap">
+        <div class="chart-bars-label">Monthly clicks — last 6 months</div>
+        <div class="bars">
+          <div class="bar" style="height:47%"></div>
+          <div class="bar" style="height:55%"></div>
+          <div class="bar" style="height:62%"></div>
+          <div class="bar" style="height:71%"></div>
+          <div class="bar" style="height:82%"></div>
+          <div class="bar current" style="height:100%"></div>
+        </div>
+        <div class="chart-xlabels">
+          <div class="chart-xlabel">Aug</div>
+          <div class="chart-xlabel">Sep</div>
+          <div class="chart-xlabel">Oct</div>
+          <div class="chart-xlabel">Nov</div>
+          <div class="chart-xlabel">Dec</div>
+          <div class="chart-xlabel">Jan</div>
+        </div>
+      </div>
+
+      <!-- GSC: Top queries + Top pages side by side -->
+      <div class="two-col-tables">
+        <div class="data-panel">
+          <div class="data-panel-header">
+            <div class="data-panel-title">Top queries</div>
+            <div class="data-panel-sub">Last 28 days · sorted by clicks</div>
+          </div>
+          <table class="sm-table">
+            <thead>
+              <tr><th style="width:40%">Query</th><th>Clicks</th><th>Impr.</th><th>CTR</th><th>Pos.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>florist dublin</td><td>892</td><td>5,210</td><td>17.1%</td><td class="pos-good">4.0</td></tr>
+              <tr><td>flower delivery dublin</td><td>510</td><td>6,800</td><td>7.5%</td><td class="pos-mid">18.2</td></tr>
+              <tr><td>wedding flowers ireland</td><td>380</td><td>2,900</td><td>13.1%</td><td class="pos-mid">11.4</td></tr>
+              <tr><td>bloom and co flowers</td><td>340</td><td>360</td><td>94.4%</td><td class="pos-good">1.1</td></tr>
+              <tr><td>sympathy flowers ireland</td><td>210</td><td>2,100</td><td>10.0%</td><td class="pos-low">31.0</td></tr>
+              <tr><td>birthday bouquet delivery</td><td>190</td><td>1,800</td><td>10.6%</td><td class="pos-mid">22.4</td></tr>
+              <tr><td>corporate flowers dublin</td><td>155</td><td>1,100</td><td>14.1%</td><td class="pos-mid">15.3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="data-panel">
+          <div class="data-panel-header">
+            <div class="data-panel-title">Top pages (GSC)</div>
+            <div class="data-panel-sub">Last 28 days · sorted by clicks</div>
+          </div>
+          <table class="sm-table">
+            <thead>
+              <tr><th style="width:42%">Page</th><th>Clicks</th><th>Impr.</th><th>CTR</th><th>Pos.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>/</td><td>1,420</td><td>12,400</td><td>11.5%</td><td class="pos-good">6.2</td></tr>
+              <tr><td>/flowers/weddings</td><td>680</td><td>4,900</td><td>13.9%</td><td class="pos-mid">12.1</td></tr>
+              <tr><td>/delivery</td><td>540</td><td>7,100</td><td>7.6%</td><td class="pos-mid">19.4</td></tr>
+              <tr><td>/flowers/sympathy</td><td>310</td><td>3,800</td><td>8.2%</td><td class="pos-low">28.3</td></tr>
+              <tr><td>/about</td><td>210</td><td>1,600</td><td>13.1%</td><td class="pos-good">8.0</td></tr>
+              <tr><td>/flowers/birthday</td><td>185</td><td>2,200</td><td>8.4%</td><td class="pos-mid">21.5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="narrative">
+        <p>January was a strong month for Bloom &amp; Co. Organic clicks grew 12% to 4,218 — the highest monthly total since tracking began. The <strong>homepage</strong> drives the most traffic (1,420 clicks) while <strong>/delivery</strong> has high impressions (7,100) but a low CTR of 7.6%, signalling an opportunity to improve its meta title and description. <strong>flower delivery dublin</strong> generates 6,800 impressions but converts at just 7.5% CTR from position 18 — a dedicated landing page could substantially lift this.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="pdf-footer">
+    <span class="footer-text">bloomandco.ie · January 2026 · Confidential</span>
+    <span class="footer-brand">Powered by cav<span>o</span></span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  PAGE 2 — GA4 + KEYWORDS + AUDIT                           -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="pdf-page">
+  <span class="page-label">Page 2 of 3</span>
+
+  <div class="page-header-strip">
+    <div class="phs-logo">cav<span>o</span></div>
+    <div class="phs-client">Bloom &amp; Co</div>
+    <div class="phs-period">SEO Report · January 2026</div>
+  </div>
+
+  <div class="pdf-body" style="padding-top: 28px;">
+
+    <!-- GA4 METRICS -->
+    <div class="section">
+      <div class="section-title">Website Traffic (Google Analytics 4)</div>
+      <div class="ga-grid">
+        <div class="metric-box">
+          <div class="metric-box-label">Sessions</div>
+          <div class="metric-box-value">6,840</div>
+          <div class="metric-box-delta delta-up">↑ 9% vs prev.</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Users</div>
+          <div class="metric-box-value">5,210</div>
+          <div class="metric-box-delta delta-up">↑ 7% vs prev.</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Bounce rate</div>
+          <div class="metric-box-value">48.2%</div>
+          <div class="metric-box-delta delta-up">↓ 3.1pp improving</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Conversions</div>
+          <div class="metric-box-value">142</div>
+          <div class="metric-box-delta delta-up">↑ 18% vs prev.</div>
+        </div>
+      </div>
+
+      <!-- Sessions by channel + Top pages by GA4 side by side -->
+      <div class="two-col-tables" style="margin-bottom:12px;">
+        <div class="data-panel">
+          <div class="data-panel-header">
+            <div class="data-panel-title">Sessions by channel</div>
+            <div class="data-panel-sub">Last 28 days</div>
+          </div>
+          <table class="ch-table">
+            <thead>
+              <tr><th>Source / Medium</th><th>Channel</th><th style="text-align:right">Sessions</th><th style="text-align:right">Bounce</th><th style="text-align:right">Conv.</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:500">google / organic</td>
+                <td><span class="ch-pill ch-organic">Organic</span></td>
+                <td>2,800</td><td>45%</td><td>62</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">google / cpc</td>
+                <td><span class="ch-pill ch-paid">Paid</span></td>
+                <td>1,251</td><td>52%</td><td>38</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">(direct) / (none)</td>
+                <td><span class="ch-pill ch-direct">Direct</span></td>
+                <td>1,231</td><td>38%</td><td>18</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">weddingsonline.ie</td>
+                <td><span class="ch-pill ch-referral">Referral</span></td>
+                <td>312</td><td>41%</td><td>8</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">instagram / social</td>
+                <td><span class="ch-pill ch-social">Social</span></td>
+                <td>248</td><td>68%</td><td>3</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">mailchimp / email</td>
+                <td><span class="ch-pill ch-email">Email</span></td>
+                <td>206</td><td>29%</td><td>6</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">meta / cpc</td>
+                <td><span class="ch-pill ch-paid">Paid</span></td>
+                <td>391</td><td>61%</td><td>9</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="data-panel">
+          <div class="data-panel-header">
+            <div class="data-panel-title">Top pages by traffic (GA4)</div>
+            <div class="data-panel-sub">All channels combined</div>
+          </div>
+          <table class="sm-table">
+            <thead>
+              <tr><th style="width:36%">Page</th><th>Sessions</th><th>Bounce</th><th>Avg. time</th><th>Conv.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>/</td><td>2,180</td><td>41%</td><td>2m 14s</td><td>48</td></tr>
+              <tr><td>/flowers/weddings</td><td>1,040</td><td>38%</td><td>3m 02s</td><td>31</td></tr>
+              <tr><td>/delivery</td><td>820</td><td>55%</td><td>1m 28s</td><td>22</td></tr>
+              <tr><td>/flowers/sympathy</td><td>490</td><td>44%</td><td>2m 45s</td><td>14</td></tr>
+              <tr><td>/about</td><td>380</td><td>62%</td><td>0m 58s</td><td>2</td></tr>
+              <tr><td>/flowers/birthday</td><td>290</td><td>49%</td><td>1m 52s</td><td>9</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <strong>Organic SEO</strong> accounts for 41% of sessions and the highest conversion rate of all channels (62 conversions). Email has the lowest bounce rate (29%) — the Mailchimp newsletter is sending highly engaged visitors. The <strong>/delivery</strong> page has a high 55% bounce rate despite strong traffic — a content and UX review is recommended.
+      </div>
+    </div>
+
+    <!-- KEYWORDS -->
+    <div class="section">
+      <div class="section-title">Keyword Positions</div>
+      <table class="kw-table">
+        <thead>
+          <tr>
+            <th>Keyword</th>
+            <th>Vol./mo</th>
+            <th>Difficulty</th>
+            <th>Position</th>
+            <th>Change</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>florist dublin</td>
+            <td>2,400</td>
+            <td><span class="diff-pill diff-hard">72</span></td>
+            <td class="pos-good">4</td>
+            <td class="move-up">↑ 3</td>
+          </tr>
+          <tr>
+            <td>flower delivery dublin</td>
+            <td>1,600</td>
+            <td><span class="diff-pill diff-hard">68</span></td>
+            <td class="pos-mid">18</td>
+            <td class="move-up">↑ 2</td>
+          </tr>
+          <tr>
+            <td>birthday bouquet delivery</td>
+            <td>1,100</td>
+            <td><span class="diff-pill diff-easy">28</span></td>
+            <td class="pos-mid">22</td>
+            <td class="move-up">↑ 5</td>
+          </tr>
+          <tr>
+            <td>wedding flowers ireland</td>
+            <td>880</td>
+            <td><span class="diff-pill diff-mid">54</span></td>
+            <td class="pos-mid">11</td>
+            <td class="move-flat">→</td>
+          </tr>
+          <tr>
+            <td>corporate flowers dublin</td>
+            <td>650</td>
+            <td><span class="diff-pill diff-easy">33</span></td>
+            <td class="pos-mid">15</td>
+            <td class="move-up">↑ 1</td>
+          </tr>
+          <tr>
+            <td>sympathy flowers ireland</td>
+            <td>590</td>
+            <td><span class="diff-pill diff-mid">41</span></td>
+            <td class="pos-low">31</td>
+            <td class="move-down">↓ 4</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="narrative" style="margin-top:12px;">
+        <p><strong>florist dublin</strong> climbed 3 places to rank 4 — Bloom &amp; Co's first top-5 result for its highest-volume keyword. <strong>birthday bouquet delivery</strong> jumped 5 spots to position 22; with a difficulty score of just 28, page 1 is achievable. <strong>sympathy flowers ireland</strong> dropped 4 places to 31 — monitor for another month before acting.</p>
+      </div>
+    </div>
+
+    <!-- TECHNICAL AUDIT -->
+    <div class="section">
+      <div class="section-title">Technical Audit Summary</div>
+      <div style="display:flex;gap:10px;margin-bottom:14px;">
+        <div class="metric-box" style="flex:1;text-align:center;">
+          <div class="metric-box-label">Critical</div>
+          <div class="metric-box-value" style="color:#DC2626;">3</div>
+        </div>
+        <div class="metric-box" style="flex:1;text-align:center;">
+          <div class="metric-box-label">Warnings</div>
+          <div class="metric-box-value" style="color:#D97706;">8</div>
+        </div>
+        <div class="metric-box" style="flex:1;text-align:center;">
+          <div class="metric-box-label">Info</div>
+          <div class="metric-box-value" style="color:#2563EB;">4</div>
+        </div>
+        <div class="metric-box" style="flex:1;text-align:center;">
+          <div class="metric-box-label">Audited</div>
+          <div class="metric-box-value" style="font-size:14px;color:#16A34A;">18 Feb</div>
+        </div>
+      </div>
+      <div>
+        <div class="issue-item">
+          <div class="issue-dot dot-critical"></div>
+          <div>
+            <div class="issue-title">3 broken internal links</div>
+            <div class="issue-desc">Pages on /flowers/seasonal, /blog/spring-2025, and /delivery link to 404 URLs. Broken links reduce crawlability and may prevent pages from being indexed.</div>
+          </div>
+        </div>
+        <div class="issue-item">
+          <div class="issue-dot dot-critical"></div>
+          <div>
+            <div class="issue-title">Homepage images not compressed</div>
+            <div class="issue-desc">6 images over 500KB are slowing page load. Core Web Vitals scores are affected, which negatively impacts rankings for competitive keywords.</div>
+          </div>
+        </div>
+        <div class="issue-item">
+          <div class="issue-dot dot-warning"></div>
+          <div>
+            <div class="issue-title">/delivery page meta title missing target keyword</div>
+            <div class="issue-desc">The page ranks position 19.4 for "flower delivery dublin" but the meta title doesn't include the phrase. A simple title update could improve CTR from 7.6% meaningfully.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="pdf-footer">
+    <span class="footer-text">bloomandco.ie · January 2026 · Confidential</span>
+    <span class="footer-brand">Powered by cav<span>o</span></span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  PAGE 3 — COMPLETED TASKS + NEXT STEPS                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="pdf-page" style="min-height: auto;">
+  <span class="page-label">Page 3 of 3</span>
+
+  <div class="page-header-strip">
+    <div class="phs-logo">cav<span>o</span></div>
+    <div class="phs-client">Bloom &amp; Co</div>
+    <div class="phs-period">SEO Report · January 2026</div>
+  </div>
+
+  <div class="pdf-body" style="padding-top: 28px;">
+
+    <!-- COMPLETED TASKS THIS MONTH -->
+    <div class="section">
+      <div class="section-title">Work Completed — January 2026</div>
+
+      <!-- Stat row -->
+      <div style="display:flex;gap:10px;margin-bottom:16px;">
+        <div class="metric-box" style="flex:1;text-align:center;">
+          <div class="metric-box-label">Tasks done</div>
+          <div class="metric-box-value" style="color:#16A34A;">1</div>
+          <div class="metric-box-delta delta-neutral" style="font-size:10px;">this period</div>
+        </div>
+        <div class="metric-box" style="flex:1;text-align:center;">
+          <div class="metric-box-label">From audit</div>
+          <div class="metric-box-value" style="color:#E8503A;">1</div>
+          <div class="metric-box-delta delta-neutral" style="font-size:10px;">technical fix</div>
+        </div>
+        <div class="metric-box" style="flex:1;text-align:center;">
+          <div class="metric-box-label">Manual</div>
+          <div class="metric-box-value" style="color:#71717A;">0</div>
+          <div class="metric-box-delta delta-neutral" style="font-size:10px;">strategy tasks</div>
+        </div>
+        <div class="metric-box" style="flex:1;text-align:center;">
+          <div class="metric-box-label">Open tasks</div>
+          <div class="metric-box-value" style="color:#2563EB;">5</div>
+          <div class="metric-box-delta delta-neutral" style="font-size:10px;">carry forward</div>
+        </div>
+      </div>
+
+      <!-- Completed tasks list -->
+      <div style="background:#FAFAFA;border:1px solid #E4E4E7;border-radius:8px;padding:6px 14px 2px;">
+        <div class="task-done-item">
+          <div class="task-done-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div style="flex:1;">
+            <div class="task-done-title">Fix missing meta descriptions on 4 pages</div>
+            <div class="task-done-meta">
+              <span class="task-done-src src-audit">from audit</span>
+              <span>·</span>
+              <span>Added custom descriptions to /flowers/birthday, /flowers/sympathy, /faq, /contact</span>
+            </div>
+          </div>
+          <span class="task-done-date" style="font-size:11px;white-space:nowrap;">✓ 12 Feb</span>
+        </div>
+      </div>
+
+      <div class="narrative" style="margin-top:12px;">
+        <p>One task was completed this period: custom meta descriptions were added to the 4 pages flagged in the December audit. This is already reflected in improved CTR — average CTR rose 0.4pp to 11.0% in January. The remaining 5 tasks (including broken link fixes and image compression) are carried forward to February, where they are the top priorities.</p>
+      </div>
+    </div>
+
+    <!-- TASKS CARRY-FORWARD STATUS -->
+    <div class="section">
+      <div class="section-title">Tasks Carried into February</div>
+      <div style="background:#FAFAFA;border:1px solid #E4E4E7;border-radius:8px;overflow:hidden;">
+        <table class="sm-table">
+          <thead>
+            <tr>
+              <th style="width:60%">Task</th>
+              <th>Source</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:500;color:#27272A;">Add schema markup to 5 product pages</td>
+              <td><span class="task-done-src src-manual" style="font-size:9.5px;padding:1px 6px;border-radius:4px;background:#F4F4F5;color:#71717A;">manual</span></td>
+              <td><span style="font-size:9.5px;font-weight:600;color:#2563EB;background:#EFF6FF;padding:1px 6px;border-radius:4px;">In progress</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:500;color:#27272A;">Fix 3 broken internal links</td>
+              <td><span class="task-done-src src-audit" style="font-size:9.5px;padding:1px 6px;border-radius:4px;background:#FEF0ED;color:#E8503A;">from audit</span></td>
+              <td><span style="font-size:9.5px;font-weight:600;color:#A1A1AA;background:#F4F4F5;padding:1px 6px;border-radius:4px;">To do</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:500;color:#27272A;">Compress homepage images — switch to WebP</td>
+              <td><span class="task-done-src src-audit" style="font-size:9.5px;padding:1px 6px;border-radius:4px;background:#FEF0ED;color:#E8503A;">from audit</span></td>
+              <td><span style="font-size:9.5px;font-weight:600;color:#A1A1AA;background:#F4F4F5;padding:1px 6px;border-radius:4px;">To do</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:500;color:#27272A;">Write content for /flower-delivery-dublin page</td>
+              <td><span class="task-done-src src-manual" style="font-size:9.5px;padding:1px 6px;border-radius:4px;background:#F4F4F5;color:#71717A;">manual</span></td>
+              <td><span style="font-size:9.5px;font-weight:600;color:#A1A1AA;background:#F4F4F5;padding:1px 6px;border-radius:4px;">To do</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:500;color:#27272A;">Request backlinks from wedding directory</td>
+              <td><span class="task-done-src src-manual" style="font-size:9.5px;padding:1px 6px;border-radius:4px;background:#F4F4F5;color:#71717A;">manual</span></td>
+              <td><span style="font-size:9.5px;font-weight:600;color:#DC2626;background:#FEF2F2;padding:1px 6px;border-radius:4px;">Blocked</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PRIORITIES FOR FEBRUARY -->
+    <div class="section">
+      <div class="section-title">Priorities for February</div>
+      <div class="next-step-item">
+        <div class="ns-num">1</div>
+        <div>
+          <div class="ns-title">Fix 3 broken internal links (overdue)</div>
+          <div class="ns-desc">Update or remove links pointing to 404 pages on /flowers/seasonal, /blog/spring-2025, and /delivery. Broken links slow Google's crawl and can delay indexing of new content.</div>
+        </div>
+      </div>
+      <div class="next-step-item">
+        <div class="ns-num">2</div>
+        <div>
+          <div class="ns-title">Compress homepage images &amp; switch to WebP</div>
+          <div class="ns-desc">Convert 6 images over 500KB to WebP. This will improve Core Web Vitals and page load speed — both ranking factors for competitive keywords like "florist dublin".</div>
+        </div>
+      </div>
+      <div class="next-step-item">
+        <div class="ns-num">3</div>
+        <div>
+          <div class="ns-title">Build a landing page for "flower delivery dublin"</div>
+          <div class="ns-desc">1,600 monthly searches, currently at position 18 with a 7.5% CTR. A dedicated, optimised page could push this keyword into the top 10 within 2–3 months.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="pdf-footer" style="position:relative;margin-top:auto;">
+    <span class="footer-text">bloomandco.ie · January 2026 · Confidential</span>
+    <span class="footer-brand">Powered by cav<span>o</span></span>
+  </div>
+</div>
+
+</body>
+</html>

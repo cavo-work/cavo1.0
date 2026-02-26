@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Cavo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --coral: #E8503A; --coral-light: #F06548; --coral-bg: #FEF0ED; --coral-border: #FAD0C8;
+  --navy: #1F3864; --navy-border: #2D4880;
+  --zinc-950: #09090B; --zinc-900: #18181B; --zinc-800: #27272A; --zinc-700: #3F3F46;
+  --zinc-600: #52525B; --zinc-500: #71717A; --zinc-400: #A1A1AA; --zinc-300: #D4D4D8;
+  --zinc-200: #E4E4E7; --zinc-100: #F4F4F5; --zinc-50: #FAFAFA; --white: #FFFFFF;
+  --green: #16A34A; --green-bg: #F0FDF4; --green-border: #BBF7D0;
+  --amber: #D97706; --amber-bg: #FFFBEB; --amber-border: #FDE68A;
+  --red: #DC2626; --red-bg: #FEF2F2; --red-border: #FECACA;
+  --blue: #2563EB; --blue-bg: #EFF6FF;
+  --sidebar-w: 224px; --topbar-h: 56px;
+  --r: 8px; --r-sm: 5px; --r-lg: 12px;
+  --sh: 0 1px 3px rgba(0,0,0,0.06), 0 1px 6px rgba(0,0,0,0.04);
+  --sh-md: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --sh-lg: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.05);
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+body { font-family: 'Geist', -apple-system, sans-serif; background: var(--zinc-50); color: var(--zinc-900); -webkit-font-smoothing: antialiased; display: flex; }
+
+/* SIDEBAR */
+.sidebar { width: var(--sidebar-w); height: 100vh; background: var(--navy); display: flex; flex-direction: column; flex-shrink: 0; }
+.sidebar-logo { height: var(--topbar-h); display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid var(--navy-border); flex-shrink: 0; }
+.sidebar-logo-text { font-size: 18px; font-weight: 700; letter-spacing: -0.5px; color: var(--white); }
+.sidebar-logo-text span { color: var(--coral); }
+.sidebar-nav { flex: 1; overflow-y: auto; padding: 10px 12px; }
+.sidebar-nav::-webkit-scrollbar { width: 3px; }
+.sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
+.nav-label { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.28); text-transform: uppercase; letter-spacing: 0.8px; padding: 0 8px; margin: 10px 0 4px; display: block; }
+.nav-label:first-child { margin-top: 2px; }
+.nav-divider { height: 1px; background: rgba(255,255,255,0.07); margin: 8px 0; }
+.nav-item { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: var(--r-sm); cursor: pointer; transition: all 0.13s; margin-bottom: 1px; text-decoration: none; }
+.nav-item svg { width: 15px; height: 15px; stroke: rgba(255,255,255,0.4); fill: none; stroke-width: 1.8; flex-shrink: 0; transition: stroke 0.13s; }
+.nav-item span { font-size: 13.5px; font-weight: 500; color: rgba(255,255,255,0.5); transition: color 0.13s; }
+.nav-item:hover { background: rgba(255,255,255,0.07); }
+.nav-item:hover svg { stroke: rgba(255,255,255,0.8); }
+.nav-item:hover span { color: rgba(255,255,255,0.9); }
+.nav-item.active { background: rgba(232,80,58,0.18); }
+.nav-item.active svg { stroke: var(--coral); }
+.nav-item.active span { color: var(--white); font-weight: 600; }
+.nav-badge { margin-left: auto; background: rgba(232,80,58,0.25); color: var(--coral); font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 100px; }
+.sidebar-plan { margin: 8px 12px 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--r); padding: 12px; flex-shrink: 0; }
+.plan-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+.plan-name { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.7); }
+.plan-tag { font-size: 10px; font-weight: 600; background: rgba(232,80,58,0.2); color: var(--coral); padding: 2px 7px; border-radius: 100px; }
+.plan-projects { font-size: 11.5px; color: rgba(255,255,255,0.4); margin-bottom: 7px; }
+.plan-bar-track { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+.plan-bar-fill { height: 100%; background: var(--coral); border-radius: 2px; width: 57%; }
+.plan-upgrade { display: block; margin-top: 10px; font-size: 11.5px; font-weight: 500; color: var(--coral); cursor: pointer; border: none; background: none; font-family: 'Geist', sans-serif; }
+.plan-upgrade:hover { color: var(--coral-light); }
+.sidebar-user { border-top: 1px solid var(--navy-border); padding: 12px; display: flex; align-items: center; gap: 9px; cursor: pointer; transition: background 0.13s; flex-shrink: 0; }
+.sidebar-user:hover { background: rgba(255,255,255,0.05); }
+.user-avatar { width: 30px; height: 30px; background: var(--coral); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--white); flex-shrink: 0; }
+.user-info { min-width: 0; flex: 1; }
+.user-name { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-email { font-size: 11px; color: rgba(255,255,255,0.32); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-cog { width: 14px; height: 14px; stroke: rgba(255,255,255,0.28); fill: none; stroke-width: 1.8; flex-shrink: 0; }
+
+/* MAIN */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+.topbar { height: var(--topbar-h); background: var(--white); border-bottom: 1px solid var(--zinc-200); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; flex-shrink: 0; }
+.topbar-title { font-size: 15px; font-weight: 600; color: var(--zinc-950); letter-spacing: -0.2px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.btn-topbar { display: flex; align-items: center; gap: 7px; padding: 7px 14px; font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 500; color: var(--white); background: var(--coral); border: none; border-radius: var(--r-sm); cursor: pointer; transition: all 0.13s; }
+.btn-topbar:hover { background: var(--coral-light); }
+.btn-topbar svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+.btn-icon { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: none; border: 1px solid var(--zinc-200); border-radius: var(--r-sm); cursor: pointer; transition: all 0.13s; }
+.btn-icon svg { width: 15px; height: 15px; stroke: var(--zinc-500); fill: none; stroke-width: 1.8; }
+.btn-icon:hover { background: var(--zinc-50); border-color: var(--zinc-300); }
+
+/* CONTENT */
+.content { flex: 1; overflow-y: auto; padding: 26px 28px; }
+.content::-webkit-scrollbar { width: 5px; }
+.content::-webkit-scrollbar-thumb { background: var(--zinc-200); border-radius: 3px; }
+
+/* STATS */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+.stat-card { background: var(--white); border: 1px solid var(--zinc-200); border-radius: var(--r); padding: 16px 18px; box-shadow: var(--sh); transition: box-shadow 0.15s; }
+.stat-card:hover { box-shadow: var(--sh-md); }
+.stat-label { font-size: 12px; font-weight: 500; color: var(--zinc-500); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.stat-label svg { width: 13px; height: 13px; stroke: var(--zinc-400); fill: none; stroke-width: 1.8; }
+.stat-value { font-size: 28px; font-weight: 700; letter-spacing: -1px; color: var(--zinc-950); line-height: 1; margin-bottom: 5px; }
+.stat-sub { font-size: 12px; color: var(--zinc-400); }
+.stat-sub.red { color: var(--red); font-weight: 500; }
+.stat-sub.amber { color: var(--amber); font-weight: 500; }
+.stat-sub.green { color: var(--green); font-weight: 500; }
+
+/* SECTION HEADER */
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.section-title { font-size: 14px; font-weight: 600; color: var(--zinc-900); letter-spacing: -0.2px; }
+.section-action { font-size: 12.5px; font-weight: 500; color: var(--coral); cursor: pointer; transition: color 0.13s; background: none; border: none; font-family: 'Geist', sans-serif; }
+.section-action:hover { color: var(--coral-light); }
+
+/* PROJECT GRID */
+.project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+
+.project-card { background: var(--white); border: 1px solid var(--zinc-200); border-radius: var(--r-lg); padding: 18px 20px; box-shadow: var(--sh); cursor: pointer; transition: all 0.15s; position: relative; overflow: hidden; }
+.project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; opacity: 0; transition: opacity 0.15s; }
+.project-card:hover { box-shadow: var(--sh-lg); border-color: var(--zinc-300); transform: translateY(-1px); }
+.project-card:hover::before { opacity: 1; }
+.project-card.accent-coral::before { background: var(--coral); }
+.project-card.accent-blue::before { background: var(--blue); }
+.project-card.accent-green::before { background: var(--green); }
+.project-card.accent-amber::before { background: var(--amber); }
+
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+.card-client { font-size: 15px; font-weight: 700; color: var(--zinc-950); letter-spacing: -0.3px; margin-bottom: 2px; }
+.card-url { font-size: 12px; color: var(--zinc-400); }
+.card-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.card-dot.green { background: var(--green); box-shadow: 0 0 0 3px var(--green-bg); }
+.card-dot.amber { background: var(--amber); box-shadow: 0 0 0 3px var(--amber-bg); }
+.card-dot.red { background: var(--red); box-shadow: 0 0 0 3px var(--red-bg); }
+
+/* CARD STATUS ROWS */
+.card-status-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 15px; }
+.card-status-row { display: flex; align-items: center; justify-content: space-between; }
+.csr-label { font-size: 12px; color: var(--zinc-500); display: flex; align-items: center; gap: 5px; }
+.csr-label svg { width: 11px; height: 11px; stroke: var(--zinc-400); fill: none; stroke-width: 1.8; }
+.csr-value { font-size: 12px; font-weight: 600; }
+.csr-value.ok { color: var(--green); }
+.csr-value.warn { color: var(--amber); }
+.csr-value.bad { color: var(--red); }
+.csr-value.neutral { color: var(--zinc-600); }
+.csr-value.muted { color: var(--zinc-400); }
+
+/* CARD FOOTER */
+.card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 13px; border-top: 1px solid var(--zinc-100); }
+.card-last-audit { font-size: 11.5px; color: var(--zinc-400); }
+.card-open-btn { font-size: 12.5px; font-weight: 500; color: var(--coral); background: none; border: none; cursor: pointer; font-family: 'Geist', sans-serif; display: flex; align-items: center; gap: 4px; transition: color 0.13s; }
+.card-open-btn:hover { color: var(--coral-light); }
+.card-open-btn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+/* ADD CARD */
+.add-card { background: var(--white); border: 1.5px dashed var(--zinc-300); border-radius: var(--r-lg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 32px 20px; cursor: pointer; transition: all 0.15s; }
+.add-card:hover { border-color: var(--coral); background: var(--coral-bg); }
+.add-card-icon { width: 34px; height: 34px; background: var(--zinc-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+.add-card:hover .add-card-icon { background: var(--coral-border); }
+.add-card-icon svg { width: 15px; height: 15px; stroke: var(--zinc-500); fill: none; stroke-width: 2; transition: stroke 0.15s; }
+.add-card:hover .add-card-icon svg { stroke: var(--coral); }
+.add-card-label { font-size: 13px; font-weight: 500; color: var(--zinc-400); transition: color 0.15s; }
+.add-card:hover .add-card-label { color: var(--coral); }
+
+/* BOTTOM GRID */
+.bottom-grid { display: grid; grid-template-columns: 1fr 300px; gap: 14px; }
+
+/* TASKS */
+.panel { background: var(--white); border: 1px solid var(--zinc-200); border-radius: var(--r-lg); box-shadow: var(--sh); overflow: hidden; }
+.task-item { display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid var(--zinc-100); cursor: pointer; transition: background 0.13s; }
+.task-item:last-child { border-bottom: none; }
+.task-item:hover { background: var(--zinc-50); }
+.task-check { width: 16px; height: 16px; border: 1.5px solid var(--zinc-300); border-radius: 4px; flex-shrink: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.13s; }
+.task-check:hover { border-color: var(--coral); }
+.task-check svg { width: 10px; height: 10px; stroke: transparent; fill: none; stroke-width: 2.5; }
+.task-check.done { background: var(--green); border-color: var(--green); }
+.task-check.done svg { stroke: var(--white); }
+.task-body { flex: 1; min-width: 0; }
+.task-title { font-size: 13px; color: var(--zinc-700); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task-title.done { text-decoration: line-through; color: var(--zinc-400); }
+.task-meta { font-size: 11px; color: var(--zinc-400); margin-top: 1px; display: flex; align-items: center; gap: 5px; }
+.task-client-dot { width: 5px; height: 5px; border-radius: 50%; display: inline-block; }
+.task-due { font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 100px; flex-shrink: 0; }
+.task-due.overdue { background: var(--red-bg); color: var(--red); }
+.task-due.today { background: var(--amber-bg); color: var(--amber); }
+.task-due.upcoming { background: var(--zinc-100); color: var(--zinc-500); }
+
+/* REPORTS */
+.report-item { display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid var(--zinc-100); cursor: pointer; transition: background 0.13s; }
+.report-item:last-child { border-bottom: none; }
+.report-item:hover { background: var(--zinc-50); }
+.report-icon { width: 30px; height: 30px; background: var(--blue-bg); border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.report-icon svg { width: 14px; height: 14px; stroke: var(--blue); fill: none; stroke-width: 1.8; }
+.report-body { flex: 1; min-width: 0; }
+.report-name { font-size: 13px; font-weight: 500; color: var(--zinc-800); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.report-sub { font-size: 11px; color: var(--zinc-400); margin-top: 1px; }
+.report-badge { font-size: 10.5px; font-weight: 500; padding: 2px 7px; border-radius: 100px; flex-shrink: 0; }
+.report-badge.opened { background: var(--blue-bg); color: var(--blue); }
+.report-badge.delivered { background: var(--green-bg); color: var(--green); }
+.report-badge.pending { background: var(--zinc-100); color: var(--zinc-500); }
+
+/* MODAL */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(3px); z-index: 100; display: none; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--white); border-radius: var(--r-lg); box-shadow: var(--sh-lg); width: 460px; max-width: calc(100vw - 40px); animation: modalIn 0.18s ease; }
+@keyframes modalIn { from { opacity: 0; transform: scale(0.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.modal-header { padding: 20px 22px 0; display: flex; align-items: center; justify-content: space-between; }
+.modal-title { font-size: 16px; font-weight: 700; color: var(--zinc-950); letter-spacing: -0.3px; }
+.modal-close { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: var(--zinc-100); border: none; border-radius: var(--r-sm); cursor: pointer; transition: background 0.13s; }
+.modal-close:hover { background: var(--zinc-200); }
+.modal-close svg { width: 14px; height: 14px; stroke: var(--zinc-500); fill: none; stroke-width: 2; }
+.modal-body { padding: 18px 22px 4px; }
+.modal-body label { display: block; font-size: 13px; font-weight: 500; color: var(--zinc-700); margin-bottom: 6px; margin-top: 14px; }
+.modal-body label:first-child { margin-top: 0; }
+.modal-body input { width: 100%; padding: 8px 11px; font-family: 'Geist', sans-serif; font-size: 13.5px; color: var(--zinc-900); background: var(--white); border: 1px solid var(--zinc-300); border-radius: var(--r-sm); outline: none; transition: border-color 0.15s; }
+.modal-body input:focus { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(232,80,58,0.1); }
+.modal-body input::placeholder { color: var(--zinc-400); }
+.modal-footer { padding: 18px 22px; display: flex; gap: 8px; justify-content: flex-end; }
+.btn-cancel { padding: 8px 16px; font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 500; color: var(--zinc-600); background: var(--zinc-50); border: 1px solid var(--zinc-200); border-radius: var(--r-sm); cursor: pointer; }
+.btn-cancel:hover { background: var(--zinc-100); }
+.btn-submit { padding: 8px 18px; font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 600; color: var(--white); background: var(--coral); border: none; border-radius: var(--r-sm); cursor: pointer; }
+.btn-submit:hover { background: var(--coral-light); }
+
+/* TOAST */
+.toast { position: fixed; bottom: 24px; right: 24px; background: var(--zinc-900); color: var(--white); padding: 11px 16px; border-radius: var(--r); font-size: 13px; font-weight: 500; box-shadow: var(--sh-lg); z-index: 200; display: flex; align-items: center; gap: 9px; transform: translateY(70px); opacity: 0; transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1); pointer-events: none; }
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast svg { width: 15px; height: 15px; stroke: var(--green); fill: none; stroke-width: 2.5; flex-shrink: 0; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.stat-card { animation: fadeUp 0.3s ease both; }
+.stat-card:nth-child(1) { animation-delay: 0.04s; }
+.stat-card:nth-child(2) { animation-delay: 0.09s; }
+.stat-card:nth-child(3) { animation-delay: 0.14s; }
+.stat-card:nth-child(4) { animation-delay: 0.19s; }
+.project-card, .add-card { animation: fadeUp 0.35s ease both; }
+.project-card:nth-child(1) { animation-delay: 0.16s; }
+.project-card:nth-child(2) { animation-delay: 0.21s; }
+.project-card:nth-child(3) { animation-delay: 0.26s; }
+.project-card:nth-child(4) { animation-delay: 0.31s; }
+.add-card { animation-delay: 0.36s; }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo"><div class="sidebar-logo-text">cav<span>o</span></div></div>
+  <nav class="sidebar-nav">
+    <span class="nav-label">Menu</span>
+    <div class="nav-item active" onclick="setActive(this)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>Dashboard</span>
+    </div>
+    <div class="nav-item" onclick="setActive(this)">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Projects</span>
+    </div>
+    <div class="nav-item" onclick="setActive(this)">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>Reports</span>
+      <span class="nav-badge">3</span>
+    </div>
+    <div class="nav-item" onclick="setActive(this)">
+      <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      <span>Tasks</span>
+      <span class="nav-badge">7</span>
+    </div>
+    <div class="nav-divider"></div>
+    <span class="nav-label">Account</span>
+    <div class="nav-item" onclick="setActive(this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span>Settings</span>
+    </div>
+  </nav>
+
+  <div class="sidebar-plan">
+    <div class="plan-row"><span class="plan-name">Growth plan</span><span class="plan-tag">Active</span></div>
+    <div class="plan-projects">4 of 7 projects used</div>
+    <div class="plan-bar-track"><div class="plan-bar-fill"></div></div>
+    <button class="plan-upgrade" onclick="showToast('Upgrade to Pro for unlimited projects')">Upgrade to Pro →</button>
+  </div>
+
+  <div class="sidebar-user" onclick="showToast('Settings opened')">
+    <div class="user-avatar">S</div>
+    <div class="user-info">
+      <div class="user-name">Sarah Mitchell</div>
+      <div class="user-email">sarah@freelanceseo.co</div>
+    </div>
+    <svg class="user-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <span class="topbar-title">Dashboard</span>
+    <div class="topbar-right">
+      <button class="btn-icon" onclick="showToast('No new notifications')">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+      </button>
+      <button class="btn-topbar" onclick="openModal()">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add project
+      </button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- STATS: no clicks, cross-client meaningful numbers -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Active projects</div>
+        <div class="stat-value">4</div>
+        <div class="stat-sub">of 7 available on plan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Open tasks</div>
+        <div class="stat-value">7</div>
+        <div class="stat-sub red">2 overdue across clients</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Audit issues</div>
+        <div class="stat-value">14</div>
+        <div class="stat-sub amber">3 critical need attention</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Reports this month</div>
+        <div class="stat-value">3</div>
+        <div class="stat-sub green">1 due in 9 days</div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="section-header">
+      <span class="section-title">Client projects</span>
+      <button class="section-action" onclick="openModal()">+ Add project</button>
+    </div>
+
+    <div class="project-grid">
+
+      <!-- Bloom & Co -->
+      <div class="project-card accent-coral" onclick="window.location='cavo_project.html'">
+        <div class="card-top">
+          <div><div class="card-client">Bloom & Co</div><div class="card-url">bloomandco.ie</div></div>
+          <div class="card-dot green"></div>
+        </div>
+        <div class="card-status-list">
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/></svg>Open tasks</span>
+            <span class="csr-value warn">3 tasks</span>
+          </div>
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Audit issues</span>
+            <span class="csr-value bad">3 critical</span>
+          </div>
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>Last report</span>
+            <span class="csr-value neutral">Jan 2026 · Opened</span>
+          </div>
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Next report</span>
+            <span class="csr-value neutral">1 Mar</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="card-last-audit">Audited 18 Feb</span>
+          <button class="card-open-btn" onclick="event.stopPropagation();window.location='cavo_project.html'">Open project <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Lumen Digital -->
+      <div class="project-card accent-blue" onclick="showToast('Opening Lumen Digital…')">
+        <div class="card-top">
+          <div><div class="card-client">Lumen Digital</div><div class="card-url">lumendigital.co.uk</div></div>
+          <div class="card-dot green"></div>
+        </div>
+        <div class="card-status-list">
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/></svg>Open tasks</span>
+            <span class="csr-value ok">1 task</span>
+          </div>
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Audit issues</span>
+            <span class="csr-value warn">6 warnings</span>
+          </div>
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>Last report</span>
+            <span class="csr-value neutral">Jan 2026 · Delivered</span>
+          </div>
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Next report</span>
+            <span class="csr-value neutral">1 Mar</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="card-last-audit">Audited 15 Feb</span>
+          <button class="card-open-btn" onclick="event.stopPropagation();showToast('Opening Lumen Digital project…')">Open project <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Korta Studio -->
+      <div class="project-card accent-green" onclick="showToast('Opening Korta Studio…')">
+        <div class="card-top">
+          <div><div class="card-client">Korta Studio</div><div class="card-url">kortastudio.se</div></div>
+          <div class="card-dot amber"></div>
+        </div>
+        <div class="card-status-list">
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/></svg>Open tasks</span>
+            <span class="csr-value warn">2 tasks</span>
+          </div>
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Audit issues</span>
+            <span class="csr-value muted">No audit yet</span>
+          </div>
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>Last report</span>
+            <span class="csr-value muted">Not sent yet</span>
+          </div>
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Next report</span>
+            <span class="csr-value warn">Due 28 Feb</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="card-last-audit" style="color:var(--amber)">Audit overdue</span>
+          <button class="card-open-btn" onclick="event.stopPropagation();showToast('Opening Korta Studio project…')">Open project <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Hazel & Horn -->
+      <div class="project-card accent-amber" onclick="showToast('Opening Hazel & Horn…')">
+        <div class="card-top">
+          <div><div class="card-client">Hazel & Horn</div><div class="card-url">hazelandhorn.com</div></div>
+          <div class="card-dot green"></div>
+        </div>
+        <div class="card-status-list">
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/></svg>Open tasks</span>
+            <span class="csr-value ok">1 task</span>
+          </div>
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Audit issues</span>
+            <span class="csr-value ok">All clear</span>
+          </div>
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>Last report</span>
+            <span class="csr-value neutral">Jan 2026 · Opened</span>
+          </div>
+          <div class="card-status-row">
+            <span class="csr-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Next report</span>
+            <span class="csr-value neutral">1 Mar</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="card-last-audit">Audited 10 Feb</span>
+          <button class="card-open-btn" onclick="event.stopPropagation();showToast('Opening Hazel & Horn project…')">Open project <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+
+      <!-- ADD CARD -->
+      <div class="add-card" onclick="openModal()">
+        <div class="add-card-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <span class="add-card-label">Add a new project</span>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="bottom-grid">
+
+      <!-- OPEN TASKS -->
+      <div>
+        <div class="section-header">
+          <span class="section-title">Open tasks</span>
+          <button class="section-action" onclick="showToast('Opening tasks view…')">View all</button>
+        </div>
+        <div class="panel">
+          <div class="task-item">
+            <div class="task-check" onclick="toggleTask(this,event)"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="task-body">
+              <div class="task-title">Fix 3 broken internal links</div>
+              <div class="task-meta"><span class="task-client-dot" style="background:var(--coral)"></span>Bloom & Co · from audit</div>
+            </div>
+            <span class="task-due overdue">Overdue</span>
+          </div>
+          <div class="task-item">
+            <div class="task-check" onclick="toggleTask(this,event)"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="task-body">
+              <div class="task-title">Run first audit — site not yet crawled</div>
+              <div class="task-meta"><span class="task-client-dot" style="background:var(--green)"></span>Korta Studio · manual</div>
+            </div>
+            <span class="task-due overdue">Overdue</span>
+          </div>
+          <div class="task-item">
+            <div class="task-check" onclick="toggleTask(this,event)"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="task-body">
+              <div class="task-title">Add schema markup to product pages</div>
+              <div class="task-meta"><span class="task-client-dot" style="background:var(--coral)"></span>Bloom & Co · manual</div>
+            </div>
+            <span class="task-due today">Today</span>
+          </div>
+          <div class="task-item">
+            <div class="task-check" onclick="toggleTask(this,event)"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="task-body">
+              <div class="task-title">Update homepage title tag</div>
+              <div class="task-meta"><span class="task-client-dot" style="background:var(--blue)"></span>Lumen Digital · from audit</div>
+            </div>
+            <span class="task-due upcoming">Feb 25</span>
+          </div>
+          <div class="task-item">
+            <div class="task-check" onclick="toggleTask(this,event)"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="task-body">
+              <div class="task-title">Build links to /services page</div>
+              <div class="task-meta"><span class="task-client-dot" style="background:var(--amber)"></span>Hazel & Horn · manual</div>
+            </div>
+            <span class="task-due upcoming">Mar 1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT REPORTS -->
+      <div>
+        <div class="section-header">
+          <span class="section-title">Recent reports</span>
+          <button class="section-action" onclick="showToast('Opening reports view…')">View all</button>
+        </div>
+        <div class="panel">
+          <div class="report-item">
+            <div class="report-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <div class="report-body">
+              <div class="report-name">Bloom & Co — Jan 2026</div>
+              <div class="report-sub">Sent 19 Feb</div>
+            </div>
+            <span class="report-badge opened">Opened</span>
+          </div>
+          <div class="report-item">
+            <div class="report-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <div class="report-body">
+              <div class="report-name">Hazel & Horn — Jan 2026</div>
+              <div class="report-sub">Sent 17 Feb</div>
+            </div>
+            <span class="report-badge opened">Opened</span>
+          </div>
+          <div class="report-item">
+            <div class="report-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <div class="report-body">
+              <div class="report-name">Lumen Digital — Jan 2026</div>
+              <div class="report-sub">Sent 2 Feb</div>
+            </div>
+            <span class="report-badge delivered">Delivered</span>
+          </div>
+          <div class="report-item">
+            <div class="report-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <div class="report-body">
+              <div class="report-name">Korta Studio — Feb 2026</div>
+              <div class="report-sub">Due 28 Feb</div>
+            </div>
+            <span class="report-badge pending">Pending</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Add new project</span>
+      <button class="modal-close" onclick="closeModal()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <label>Client name</label>
+      <input type="text" placeholder="e.g. Acme Corp" id="client-name">
+      <label>Website URL</label>
+      <input type="text" placeholder="e.g. acmecorp.com" id="client-url">
+      <label>Client email</label>
+      <input type="email" placeholder="e.g. hello@acmecorp.com" id="client-email">
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-submit" onclick="submitProject()">Create project</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span id="toast-msg"></span></div>
+
+<script>
+function setActive(el) { document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active')); el.classList.add('active'); }
+function openModal() { document.getElementById('modal').classList.add('open'); }
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function submitProject() {
+  const n = document.getElementById('client-name').value.trim();
+  if (!n) { document.getElementById('client-name').focus(); return; }
+  closeModal(); showToast(`"${n}" created — connect Google next`);
+  ['client-name','client-url','client-email'].forEach(id => document.getElementById(id).value='');
+}
+let tt;
+function showToast(msg) {
+  const t = document.getElementById('toast'); document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('show'), 2800);
+}
+function toggleTask(el, e) {
+  e.stopPropagation(); el.classList.toggle('done');
+  const title = el.closest('.task-item').querySelector('.task-title');
+  const due = el.closest('.task-item').querySelector('.task-due');
+  title.classList.toggle('done');
+  if (el.classList.contains('done')) {
+    due.className='task-due upcoming'; due.style.cssText='background:var(--green-bg);color:var(--green)'; due.textContent='Done';
+    showToast('Task marked complete');
+  } else {
+    due.style.cssText=''; due.className='task-due upcoming'; due.textContent='To do';
+    showToast('Task reopened');
+  }
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>

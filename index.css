@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+
+    /* Cavo brand */
+    --navy: 216 52% 26%; /* #1F3864 */
+    --navy-border: 216 52% 34%; /* #2D4880 */
+    --coral: 8 78% 57%; /* #E8503A */
+    --coral-light: 8 86% 61%; /* #F06548 */
+    --coral-bg: 9 90% 96%; /* #FEF0ED */
+    --coral-border: 9 70% 88%; /* #FAD0C8 */
+
+    /* Neutral scale (Zinc) */
+    --zinc-950: 240 6% 4%; /* #09090B */
+    --zinc-900: 240 6% 10%; /* #18181B */
+    --zinc-800: 240 4% 16%; /* #27272A */
+    --zinc-700: 240 5% 26%; /* #3F3F46 */
+    --zinc-600: 240 5% 34%; /* #52525B */
+    --zinc-500: 240 4% 46%; /* #71717A */
+    --zinc-400: 240 5% 65%; /* #A1A1AA */
+    --zinc-300: 240 5% 84%; /* #D4D4D8 */
+    --zinc-200: 240 6% 90%; /* #E4E4E7 */
+    --zinc-100: 240 5% 96%; /* #F4F4F5 */
+    --zinc-50: 240 5% 98%; /* #FAFAFA */
+
+    /* Status */
+    --green: 142 72% 36%; /* #16A34A */
+    --green-bg: 142 70% 96%; /* #F0FDF4 */
+    --green-border: 142 70% 84%; /* #BBF7D0 */
+    --amber: 38 92% 44%; /* #D97706 */
+    --amber-bg: 48 100% 96%; /* #FFFBEB */
+    --amber-border: 48 100% 92%; /* #FDE68A */
+    --red: 0 84% 50%; /* #DC2626 */
+    --red-bg: 0 100% 97%; /* #FEF2F2 */
+    --red-border: 0 100% 92%; /* #FECACA */
+    --blue: 217 91% 53%; /* #2563EB */
+    --blue-bg: 217 100% 97%; /* #EFF6FF */
+
+    /* Semantic tokens */
+    --background: var(--zinc-50);
+    --foreground: var(--zinc-500);
+
+    --card: 0 0% 100%;
+    --card-foreground: var(--zinc-500);
+
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--zinc-500);
+
+    --primary: var(--coral);
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: var(--zinc-200);
+    --secondary-foreground: var(--zinc-500);
+
+    --muted: var(--zinc-200);
+    --muted-foreground: var(--zinc-600);
+
+    --accent: var(--coral-bg);
+    --accent-foreground: var(--coral);
+
+    --destructive: var(--red);
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 5% 96%;
+    --input: var(--zinc-200);
+    --ring: var(--coral);
+
+    --radius: 8px;
+
+    /* Sidebar */
+    --sidebar-background: var(--navy);
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: var(--coral);
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 52% 30%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: var(--navy-border);
+    --sidebar-ring: var(--coral);
+    --sidebar-muted-foreground: 216 20% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: var(--font-sans);
+  }
+}

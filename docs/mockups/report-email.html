@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Email Preview — Cavo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Geist', -apple-system, sans-serif;
+  background: #E8EAF0;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* EMAIL CLIENT CHROME */
+.email-client {
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.email-client-topbar {
+  background: #1C1C1E;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot-r { background: #FF5F57; }
+.dot-y { background: #FFBD2E; }
+.dot-g { background: #28C840; }
+.email-client-label { font-size: 12px; color: rgba(255,255,255,0.3); margin-left: 8px; font-family: 'Geist', sans-serif; }
+
+.email-header {
+  background: #F9F9F9;
+  border-bottom: 1px solid #E5E5EA;
+  padding: 20px 28px 16px;
+}
+.email-subject {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1C1C1E;
+  letter-spacing: -0.3px;
+  margin-bottom: 12px;
+}
+.email-meta-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.email-meta-label {
+  color: #8E8E93;
+  width: 32px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.email-meta-value { color: #3A3A3C; }
+.email-meta-value a { color: #007AFF; text-decoration: none; }
+.email-date { font-size: 12.5px; color: #8E8E93; margin-top: 10px; }
+
+.email-attachment-bar {
+  background: #F2F2F7;
+  border-bottom: 1px solid #E5E5EA;
+  padding: 10px 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.attachment-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #E5E5EA;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.attachment-chip:hover { background: #F9F9F9; }
+.attachment-icon {
+  width: 28px; height: 28px;
+  background: #FF3B30;
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+}
+.attachment-icon svg { width: 14px; height: 14px; stroke: #fff; fill: none; stroke-width: 1.8; }
+.attachment-name { font-size: 12.5px; font-weight: 500; color: #1C1C1E; }
+.attachment-size { font-size: 11px; color: #8E8E93; }
+
+/* EMAIL BODY */
+.email-body-wrap {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+  background: #F2F2F7;
+}
+
+/* THE ACTUAL EMAIL HTML */
+.email-html {
+  max-width: 600px;
+  margin: 32px auto;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.em-header {
+  background: #1F3864;
+  padding: 28px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.em-logo { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -0.4px; font-family: 'Geist', sans-serif; }
+.em-logo span { color: #E8503A; }
+.em-header-label { font-size: 11px; color: rgba(255,255,255,0.4); text-align: right; line-height: 1.5; }
+
+.em-hero {
+  background: linear-gradient(135deg, #FEF0ED 0%, #fff 60%);
+  padding: 32px 36px 24px;
+  border-bottom: 1px solid #F4F4F5;
+}
+.em-greeting { font-size: 14px; color: #71717A; margin-bottom: 6px; font-family: 'Geist', sans-serif; }
+.em-headline { font-size: 22px; font-weight: 700; color: #09090B; letter-spacing: -0.5px; margin-bottom: 12px; line-height: 1.3; font-family: 'Geist', sans-serif; }
+.em-intro { font-size: 14px; color: #52525B; line-height: 1.7; font-family: 'Geist', sans-serif; }
+
+.em-metrics {
+  padding: 24px 36px;
+  background: #fff;
+  border-bottom: 1px solid #F4F4F5;
+}
+.em-metrics-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #E8503A;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  font-family: 'Geist', sans-serif;
+}
+.em-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.em-metric-box {
+  background: #FAFAFA;
+  border: 1px solid #E4E4E7;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.em-metric-label {
+  font-size: 11px;
+  color: #71717A;
+  font-weight: 500;
+  margin-bottom: 4px;
+  font-family: 'Geist', sans-serif;
+}
+.em-metric-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #09090B;
+  letter-spacing: -0.6px;
+  line-height: 1;
+  margin-bottom: 3px;
+  font-family: 'Geist', sans-serif;
+}
+.em-metric-delta {
+  font-size: 11.5px;
+  font-weight: 500;
+  font-family: 'Geist', sans-serif;
+}
+.em-up { color: #16A34A; }
+.em-down { color: #DC2626; }
+
+.em-highlights {
+  padding: 24px 36px;
+  border-bottom: 1px solid #F4F4F5;
+}
+.em-highlights-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #E8503A;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  font-family: 'Geist', sans-serif;
+}
+.em-highlight-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid #F4F4F5;
+}
+.em-highlight-item:last-child { border-bottom: none; }
+.em-hi-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.em-hi-dot.green { background: #16A34A; }
+.em-hi-dot.amber { background: #D97706; }
+.em-hi-dot.coral { background: #E8503A; }
+.em-hi-text { font-size: 13.5px; color: #3F3F46; line-height: 1.6; font-family: 'Geist', sans-serif; }
+.em-hi-text strong { color: #09090B; font-weight: 600; }
+
+.em-cta {
+  padding: 28px 36px;
+  text-align: center;
+  border-bottom: 1px solid #F4F4F5;
+  background: #FAFAFA;
+}
+.em-cta-text { font-size: 13.5px; color: #71717A; margin-bottom: 16px; font-family: 'Geist', sans-serif; line-height: 1.6; }
+.em-cta-btn {
+  display: inline-block;
+  background: #1F3864;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-family: 'Geist', sans-serif;
+  letter-spacing: -0.2px;
+}
+
+.em-footer {
+  padding: 22px 36px;
+  background: #F9F9F9;
+}
+.em-footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #E4E4E7;
+}
+.em-footer-from {
+  font-size: 12.5px;
+  color: #52525B;
+  font-family: 'Geist', sans-serif;
+  line-height: 1.6;
+}
+.em-footer-from strong { color: #27272A; font-weight: 600; }
+.em-footer-logo { font-size: 14px; font-weight: 700; color: #71717A; font-family: 'Geist', sans-serif; letter-spacing: -0.3px; }
+.em-footer-logo span { color: #E8503A; }
+.em-footer-links {
+  display: flex;
+  gap: 16px;
+}
+.em-footer-link {
+  font-size: 11.5px;
+  color: #A1A1AA;
+  text-decoration: none;
+  font-family: 'Geist', sans-serif;
+}
+.em-footer-link:hover { color: #71717A; }
+.em-disclaimer {
+  font-size: 11px;
+  color: #A1A1AA;
+  margin-top: 10px;
+  line-height: 1.6;
+  font-family: 'Geist', sans-serif;
+}
+</style>
+</head>
+<body>
+
+<div class="email-client">
+  <div class="email-client-topbar">
+    <div class="dot dot-r"></div>
+    <div class="dot dot-y"></div>
+    <div class="dot dot-g"></div>
+    <span class="email-client-label">Mail — sarah@bloomandco.ie</span>
+  </div>
+
+  <div class="email-header">
+    <div class="email-subject">SEO Report — Bloom & Co — January 2026</div>
+    <div class="email-meta-row">
+      <span class="email-meta-label">From</span>
+      <span class="email-meta-value">Sarah Mitchell &lt;<a>reports@cavo.work</a>&gt;</span>
+    </div>
+    <div class="email-meta-row">
+      <span class="email-meta-label">To</span>
+      <span class="email-meta-value"><a>sarah@bloomandco.ie</a></span>
+    </div>
+    <div class="email-meta-row">
+      <span class="email-meta-label">Reply</span>
+      <span class="email-meta-value"><a>sarah@freelanceseo.co</a></span>
+    </div>
+    <div class="email-date">Thursday 19 February 2026 at 09:14</div>
+  </div>
+
+  <div class="email-attachment-bar">
+    <div class="attachment-chip">
+      <div class="attachment-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </div>
+      <div>
+        <div class="attachment-name">Bloom & Co — SEO Report January 2026.pdf</div>
+        <div class="attachment-size">284 KB · PDF</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="email-body-wrap">
+    <div class="email-html">
+
+      <!-- HEADER -->
+      <div class="em-header">
+        <div class="em-logo">cav<span>o</span></div>
+        <div class="em-header-label">Monthly SEO Report<br>January 2026</div>
+      </div>
+
+      <!-- HERO -->
+      <div class="em-hero">
+        <div class="em-greeting">Hi Sarah,</div>
+        <div class="em-headline">Your January SEO report is ready</div>
+        <div class="em-intro">Here's a summary of Bloom & Co's search performance for January 2026. It was a strong month — organic traffic is up 12% and your highest-volume keyword entered the top 5 for the first time. The full report is attached as a PDF.</div>
+      </div>
+
+      <!-- METRICS -->
+      <div class="em-metrics">
+        <div class="em-metrics-label">January highlights</div>
+        <div class="em-metrics-grid">
+          <div class="em-metric-box">
+            <div class="em-metric-label">Organic clicks</div>
+            <div class="em-metric-value">4,218</div>
+            <div class="em-metric-delta em-up">↑ 12% vs December</div>
+          </div>
+          <div class="em-metric-box">
+            <div class="em-metric-label">Sessions</div>
+            <div class="em-metric-value">6,840</div>
+            <div class="em-metric-delta em-up">↑ 9% vs December</div>
+          </div>
+          <div class="em-metric-box">
+            <div class="em-metric-label">Avg. position</div>
+            <div class="em-metric-value">14.3</div>
+            <div class="em-metric-delta em-up">↑ 2.1 places</div>
+          </div>
+          <div class="em-metric-box">
+            <div class="em-metric-label">Conversions</div>
+            <div class="em-metric-value">142</div>
+            <div class="em-metric-delta em-up">↑ 18% vs December</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HIGHLIGHTS -->
+      <div class="em-highlights">
+        <div class="em-highlights-label">What happened this month</div>
+        <div class="em-highlight-item">
+          <div class="em-hi-dot green"></div>
+          <div class="em-hi-text"><strong>florist dublin moved to position 4</strong> — your first page 1 result for this keyword, which has 2,400 monthly searches. This is a significant milestone.</div>
+        </div>
+        <div class="em-highlight-item">
+          <div class="em-hi-dot green"></div>
+          <div class="em-hi-text"><strong>Conversions up 18%</strong> — 142 enquiry form completions, the strongest month on record. The improved bounce rate (48%, down from 51%) is contributing to this.</div>
+        </div>
+        <div class="em-highlight-item">
+          <div class="em-hi-dot amber"></div>
+          <div class="em-hi-text"><strong>sympathy flowers ireland dropped 4 places to 31</strong> — worth monitoring. May be seasonal or increased competition. No action needed yet.</div>
+        </div>
+        <div class="em-highlight-item">
+          <div class="em-hi-dot coral"></div>
+          <div class="em-hi-text"><strong>3 technical issues flagged</strong> in the latest audit — broken links, missing meta descriptions, and large images. These are the focus for February and will be addressed in the next sprint.</div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="em-cta">
+        <div class="em-cta-text">The full report — including keyword positions, traffic breakdown, and the February action plan — is attached as a PDF above. Feel free to reply to this email with any questions.</div>
+        <a href="#" class="em-cta-btn">View full report (PDF)</a>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="em-footer">
+        <div class="em-footer-top">
+          <div class="em-footer-from">
+            Sent by <strong>Sarah Mitchell</strong><br>
+            Freelance SEO · <a href="#" style="color:#E8503A;text-decoration:none;">sarah@freelanceseo.co</a>
+          </div>
+          <div class="em-footer-logo">cav<span>o</span></div>
+        </div>
+        <div class="em-footer-links">
+          <a href="#" class="em-footer-link">Unsubscribe</a>
+          <a href="#" class="em-footer-link">Privacy policy</a>
+          <a href="#" class="em-footer-link">cavo.work</a>
+        </div>
+        <div class="em-disclaimer">You are receiving this report because Sarah Mitchell manages SEO for bloomandco.ie. Reports are sent monthly. To stop receiving these emails, click unsubscribe above.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
